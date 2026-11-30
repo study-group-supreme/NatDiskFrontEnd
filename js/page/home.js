@@ -1,23 +1,54 @@
-function renderHome(blocks) {
-    const items = blocks.map(block => `
-<form id="newsletter-form">
-            <h2 id="newsletter-title">Tilmeld dig vores medlemsdatabase, og få invitationerne i tide!</h2>
-<label for="name">Fulde navn</label>
-<input type="text", id="name" name="name" required>
-<label for="zip">Postnummer</label>
-<input type="text" id="zip" name="zip" required>
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" required>
-            <label for="phone">Telefon(Ikke nødvendig)</label>
-            <input type="tel" id="phone" name="phone">
-            <button type="submit">Indsend</button>
-
-        <section>
+function renderBlock(block) {
+    return `
+        <section id="block-${block.id}">
             <p>${block.text}</p>
-        </section>
-    `).join("");
+            <button onclick="startEdit(${block.id})">Rediger</button>
+        </section>`;
+}
 
-    document.getElementById("app").innerHTML = items;
+function startEdit(id) {
+    const section = document.getElementById(`block-${id}`);
+    const text = section.querySelector("p").textContent;
+
+    section.innerHTML = `
+        <textarea id="text-${id}" rows="8" cols="80"></textarea>
+        <button onclick="saveBlock(${id})">Gem</button>
+        <button onclick="loadHome()">Annuller</button>`;
+
+    // sættes via .value, så specialtegn i teksten ikke ødelægger HTML'en
+    document.getElementById(`text-${id}`).value = text;
+}
+
+async function saveBlock(id) {
+    const text = document.getElementById(`text-${id}`).value;
+    await apiPut(`http://localhost:8080/api/put/${id}`, { text });
+    loadHome();
+}
+
+function renderHome(blocks) {
+    const items = blocks.map(block => renderBlock(block)).join("");
+
+    document.getElementById("app").innerHTML = `
+        <h2 id="newsletter-title">Tilmeld dig vores medlemsdatabase, og få invitationerne i tide!</h2>
+
+        <form id="newsletter-form">
+            <label for="name">Fulde navn</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="zip">Postnummer</label>
+            <input type="text" id="zip" name="zip" required>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="@" required>
+
+            <label for="phone">Telefon (valgfrit)</label>
+            <input type="tel" id="phone" name="phone">
+
+            <button type="submit">Indsend</button>
+        </form>
+
+        ${items}
+    `;
 }
 
 async function loadHome() {
