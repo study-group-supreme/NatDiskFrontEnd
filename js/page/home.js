@@ -15,7 +15,6 @@ function startEdit(id) {
         <button onclick="saveBlock(${id})">Gem</button>
         <button onclick="loadHome()">Annuller</button>`;
 
-    // sættes via .value, så specialtegn i teksten ikke ødelægger HTML'en
     document.getElementById(`text-${id}`).value = text;
 }
 
@@ -39,7 +38,7 @@ function renderHome(blocks) {
             <input type="text" id="zip" name="zip" required>
 
             <label for="email">Email</label>
-            <input type="email" id="email" name="email" placeholder="@" required>
+            <input type="email" id="email" name="email" required>
 
             <label for="phone">Telefon (valgfrit)</label>
             <input type="tel" id="phone" name="phone">
