@@ -1,3 +1,4 @@
+//viser textblock
 function renderBlock(block) {
     return `
         <section id="block-${block.id}">
@@ -5,7 +6,7 @@ function renderBlock(block) {
             <button onclick="startEdit(${block.id})">Rediger</button>
         </section>`;
 }
-
+//Redigeringside for textblock
 function startEdit(id) {
     const section = document.getElementById(`block-${id}`);
     const text = section.querySelector("p").textContent;
@@ -17,13 +18,13 @@ function startEdit(id) {
 
     document.getElementById(`text-${id}`).value = text;
 }
-
+//Gemme redigering
 async function saveBlock(id) {
     const text = document.getElementById(`text-${id}`).value;
     await apiPut(`http://localhost:8080/api/put/${id}`, { text });
     loadHome();
 }
-
+//Viser home/newsletter
 function renderHome(blocks) {
     const items = blocks.map(block => renderBlock(block)).join("");
 
@@ -49,7 +50,7 @@ function renderHome(blocks) {
         ${items}
     `;
 }
-
+//Henter alle textblocke med pageid 2
 async function loadHome() {
     const blocks = await apiGet("http://localhost:8080/api/get?pageId=2");
     renderHome(blocks);

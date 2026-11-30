@@ -1,3 +1,4 @@
+//Bygger faq
 function renderFAQ(blocks) {
     const items = blocks.map(block => `
         <details>
@@ -14,7 +15,7 @@ function renderFAQ(blocks) {
         ${items}
     `;
 }
-
+//Komme ind på redigerings page
 function startEditFaq(id) {
     const body = document.getElementById(`faq-body-${id}`);
     const title = body.closest("details").querySelector("summary").textContent;
@@ -29,7 +30,7 @@ function startEditFaq(id) {
     document.getElementById(`faq-title-${id}`).value = title;
     document.getElementById(`faq-text-${id}`).value = text;
 }
-
+//gemme redigering
 async function saveFaqBlock(id) {
     const title = document.getElementById(`faq-title-${id}`).value;
     const text = document.getElementById(`faq-text-${id}`).value;
@@ -40,7 +41,7 @@ async function saveFaqBlock(id) {
         alert("Kunne ikke gemme: " + error.message);
     }
 }
-
+//Viser faq siden
 async function loadFaq() {
     const blocks = await apiGet("http://localhost:8080/api/get?pageId=1");
     renderFAQ(blocks);
