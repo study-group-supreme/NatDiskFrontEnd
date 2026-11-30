@@ -1,6 +1,6 @@
 function navigate(page) {
     if (page === "faq") loadFaq();
-    else renderHome();
+    else loadHome();
 }
 
 function router() {
