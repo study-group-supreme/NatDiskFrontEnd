@@ -30,7 +30,7 @@ async function saveBlock(id) {
 function renderHome(blocks) {
     //Tilføj-knap hvis der ingen tekstblokke er
     const items = blocks.length === 0
-        ? `<button onclick="startAddHome()">Tilføj</button>
+        ? `<button onclick="startAddHome()">Tilføj ny tekst</button>
            <div id="home-add"></div>`
         : blocks.map(block => renderBlock(block)).join("");
 
