@@ -9,7 +9,7 @@ function renderAbout(blocks) {
         <h1>${block.title}</h1>
         <p>${block.text}</p>
     </section>
-    `).join("")
+    `).join("");
 
     document.getElementById("app").innerHTML = `
     ${items}
