@@ -1,3 +1,4 @@
+const baseApiUrl = "http://localhost:8080/api";
 async function apiGet(url) {
     try {
         const response = await fetch(url);
