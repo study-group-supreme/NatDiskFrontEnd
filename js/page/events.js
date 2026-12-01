@@ -39,6 +39,7 @@ async function saveEvent(event) {
     };
 
     const result = await apiPost(`${baseApiUrl}/postEvent`, body);
+    location.reload();
 
     if (result === null) {
         alert("Kunne ikke oprette eventet");
@@ -54,9 +55,11 @@ async function displayEvents() {
     document.getElementById("all-events").innerHTML = events
         .map(event => `
             <div>
-                <h3>${event.title}</h3>
-                <p>${event.description}</p>
+                <h1>${event.title}</h1>
+                <h3>${event.description}</h3>
+                <p>Starttidspunkt</p>
                 <p>${event.startTime}</p>
+                <p>Link til billetter</p>
                 <p>${event.ticketLink}</p>
             </div>
         `)
