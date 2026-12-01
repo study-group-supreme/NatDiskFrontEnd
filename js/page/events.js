@@ -31,8 +31,8 @@ async function saveEvent(event) {
         startTime: document.getElementById("startTime").value,
         ticketLink: document.getElementById("ticketLink").value,
         soldOut: false,
-        eventType: { id: Number(document.getElementById("eventType").value) },
-        venue: { id: Number(document.getElementById("venue").value) }
+        eventType: {id: Number(document.getElementById("eventType").value)},
+        venue: {id: Number(document.getElementById("venue").value)}
     };
 
     const result = await apiPost(`${baseApiUrl}/postEvent`, body);
@@ -44,6 +44,20 @@ async function saveEvent(event) {
     alert("Event oprettet");
     location.hash = "#events";
 }
-async function loadEvents(){
+
+async function loadEvents() {
     renderEvents();
+
+    //Henter typer og venues
+    const types = await apiGet(`${baseApiUrl}/getEventType`);
+    const venues = await apiGet(`${baseApiUrl}/venues/true`);
+
+    //Putter dem ind i dropdown
+    document.getElementById("eventType").innerHTML = types
+        .map(t => `<option value="${t.id}">${t.title}</option>`)
+        .join("");
+
+    document.getElementById("venue").innerHTML = venues
+        .map(v => `<option value="${v.id}">${v.name}</option>`)
+        .join("");
 }
