@@ -16,9 +16,12 @@ function renderEvents() {
     <input type="url" id="ticketLink" name="ticketLink">
     
    <button type="submit">Opret</button>
-</form>
-    `
-    document.getElementById("create-event").addEventListener("submit", saveEvent);
+   </form>
+   <h1>Alle events</h1>
+   <div id="all-events"></div>
+`
+    document.getElementById("create-event")
+        .addEventListener("submit", saveEvent)
 }
 
 async function saveEvent(event) {
@@ -45,6 +48,21 @@ async function saveEvent(event) {
     location.hash = "#events";
 }
 
+async function displayEvents() {
+    const events = await apiGet(`${baseApiUrl}/getEvent`);
+
+    document.getElementById("all-events").innerHTML = events
+        .map(event => `
+            <div>
+                <h3>${event.title}</h3>
+                <p>${event.description}</p>
+                <p>${event.startTime}</p>
+                <p>${event.ticketLink}</p>
+            </div>
+        `)
+        .join("");
+}
+
 async function loadEvents() {
     renderEvents();
 
@@ -60,4 +78,5 @@ async function loadEvents() {
     document.getElementById("venue").innerHTML = venues
         .map(v => `<option value="${v.id}">${v.name}</option>`)
         .join("");
+    await displayEvents();
 }
