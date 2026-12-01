@@ -4,6 +4,7 @@ function renderBlock(block) {
         <section id="block-${block.id}">
             <p>${block.text}</p>
             <button onclick="startEdit(${block.id})">Rediger</button>
+            <button onclick="removeTextBlock(${block.id})">Slet tekst</button>
         </section>`;
 }
 //Redigeringside for textblock
@@ -49,6 +50,19 @@ function renderHome(blocks) {
 
         ${items}
     `;
+}
+async function removeTextBlock(id) {
+    if(!confirm("Slet denne block?")) return;
+    try {
+        const result = await apiDelete(`http://localhost:8080/api/delete/${id}`);
+        if (result && result.error){
+            alert("Kunne ikke slette " + result.error)
+            return;
+        }
+        location.reload();
+    } catch (error){
+        alert("Kunne ikke slette: " + error.message)
+    }
 }
 //Henter alle textblocke med pageid 2
 async function loadHome() {

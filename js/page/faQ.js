@@ -6,6 +6,7 @@ function renderFAQ(blocks) {
             <div id="faq-body-${block.id}">
                 <p>${block.text}</p>
                 <button onclick="startEditFaq(${block.id})">Rediger</button>
+                <button onclick="removeTextBlock(${block.id})">Slet tekst</button>
             </div>
         </details>
     `).join("");
@@ -41,6 +42,20 @@ async function saveFaqBlock(id) {
         alert("Kunne ikke gemme: " + error.message);
     }
 }
+async function removeTextBlock(id) {
+    if(!confirm("Slet denne block?")) return;
+    try {
+       const result = await apiDelete(`http://localhost:8080/api/delete/${id}`);
+           if (result && result.error){
+               alert("Kunne ikke slette " + result.error)
+               return;
+           }
+        location.reload();
+    } catch (error){
+        alert("Kunne ikke slette: " + error.message)
+    }
+}
+
 //Viser faq siden
 async function loadFaq() {
     const blocks = await apiGet("http://localhost:8080/api/get?pageId=1");
