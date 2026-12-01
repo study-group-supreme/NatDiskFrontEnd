@@ -75,6 +75,14 @@ form button {
 form button:hover {
     background: #4a4a4a;
 }
+
+.admin-panel summary {
+    cursor: pointer;
+    color: orange;
+    font-weight: 600;
+    margin: 16px 0;
+}
+
 #newsletter-title{
     color: orange;
 }

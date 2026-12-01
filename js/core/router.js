@@ -1,6 +1,6 @@
 function navigate(page) {
     if (page === "faq") loadFaq();
-    else if (page === "opret-venue") loadCreateVenue();
+    else if (page === "venues") loadVenues();
     else loadHome();
 }
 
