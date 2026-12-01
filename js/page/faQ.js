@@ -1,5 +1,6 @@
 //Bygger faq
 function renderFAQ(blocks) {
+    //Én details pr. tekstblok
     const items = blocks.map(block => `
         <details>
             <summary>${block.title}</summary>
@@ -11,17 +12,22 @@ function renderFAQ(blocks) {
         </details>
     `).join("");
 
+    //Tegner siden
     document.getElementById("app").innerHTML = `
         <h1>FAQ</h1>
+        <button onclick="startAddFaq()">Tilføj</button>
+        <div id="faq-add"></div>
         ${items}
     `;
 }
+
 //Komme ind på redigerings page
 function startEditFaq(id) {
     const body = document.getElementById(`faq-body-${id}`);
     const title = body.closest("details").querySelector("summary").textContent;
     const text = body.querySelector("p").textContent;
 
+    //Viser inputfelter
     body.innerHTML = `
         <input type="text" id="faq-title-${id}" size="60">
         <textarea id="faq-text-${id}" rows="8" cols="80"></textarea>
@@ -31,7 +37,8 @@ function startEditFaq(id) {
     document.getElementById(`faq-title-${id}`).value = title;
     document.getElementById(`faq-text-${id}`).value = text;
 }
-//gemme redigering
+
+//Gemme redigering
 async function saveFaqBlock(id) {
     const title = document.getElementById(`faq-title-${id}`).value;
     const text = document.getElementById(`faq-text-${id}`).value;
@@ -42,18 +49,51 @@ async function saveFaqBlock(id) {
         alert("Kunne ikke gemme: " + error.message);
     }
 }
+
+//Slette tekstblok
 async function removeTextBlock(id) {
-    if(!confirm("Slet denne block?")) return;
+    if (!confirm("Slet denne block?")) return;
     try {
-       const result = await apiDelete(`http://localhost:8080/api/delete/${id}`);
-           if (result && result.error){
-               alert("Kunne ikke slette " + result.error)
-               return;
-           }
+        const result = await apiDelete(`http://localhost:8080/api/delete/${id}`);
+        if (result && result.error) {
+            alert("Kunne ikke slette " + result.error);
+            return;
+        }
         location.reload();
-    } catch (error){
-        alert("Kunne ikke slette: " + error.message)
+    } catch (error) {
+        alert("Kunne ikke slette: " + error.message);
     }
+}
+
+//Viser tilføj-formular
+function startAddFaq() {
+    document.getElementById("faq-add").innerHTML = `
+        <input type="text" id="new-title" placeholder="Nyt spørgsmål" size="60">
+        <textarea id="new-text" rows="8" cols="80" placeholder="Ny tekst"></textarea>
+        <button onclick="saveNewFaq()">Gem</button>
+        <button onclick="loadFaq()">Annuller</button>`;
+}
+
+//Gemmer ny tekstblok
+async function saveNewFaq() {
+    const title = document.getElementById("new-title").value;
+    const text = document.getElementById("new-text").value;
+
+    if (!title.trim() || !text.trim()) {
+        alert("Både spørgsmål og tekst skal udfyldes!");
+        return;
+    }
+
+    const result = await apiPost("http://localhost:8080/api/post", {
+        title, text,
+        page: { id: 1 }
+    });
+
+    if (result === null) {
+        alert("Kunne ikke tilføje tekst");
+        return;
+    }
+    location.reload();
 }
 
 //Viser faq siden
