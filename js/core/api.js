@@ -1,4 +1,5 @@
 const baseApiUrl = "http://localhost:8080/api";
+
 async function apiGet(url) {
     try {
         const response = await fetch(url);
@@ -21,7 +22,7 @@ async function apiPost(url, body) {
     try {
         const response = await fetch(url, {
             method: "POST",
-            headers: {"Content-Type": "application/json"},
+            headers: authHeaders(),
             body: JSON.stringify(body)
         });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -36,7 +37,7 @@ async function apiPut(url, body) {
     try {
         const response = await fetch(url, {
             method: "PUT",
-            headers: {"Content-Type": "application/json"},
+            headers: authHeaders(),
             body: JSON.stringify(body)
         });
         if (!response.ok) {
@@ -52,7 +53,7 @@ async function apiPut(url, body) {
 
 async function apiDelete(url) {
     try {
-        const response = await fetch(url, {method: "DELETE"});
+        const response = await fetch(url, {method: "DELETE", headers: authHeaders()});
 
         const text = await response.text();
 
@@ -66,4 +67,13 @@ async function apiDelete(url) {
     } catch (error) {
         return {error: error.message};
     }
+}
+//Helper method to attach Bearer token to logged in functionality fetches
+function authHeaders() {
+    const headers = {"Content-Type": "application/json"};
+    const token = getToken();
+    if(token){
+        headers["Authorization"] = "Bearer " + token;
+    }
+    return headers;
 }

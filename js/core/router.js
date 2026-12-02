@@ -3,6 +3,7 @@ function navigate(page) {
     else if (page === "events") loadEvents();
     else if (page === "about") loadAbout();
     else if (page === "about-edit") loadAboutEdit();
+    else if (page === "admin-login") renderLoginPage();
     else loadHome();
 }
 
