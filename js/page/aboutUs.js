@@ -36,3 +36,15 @@ function renderAboutEdit(blocks) {
     ${items}
     `;
 }
+
+async function saveAboutBlock(id) {
+    const title = document.getElementById(`about-title-${id}`).value;
+    const text = document.getElementById(`about-text-${id}`).value;
+
+    try {
+        await apiPut(`${baseApiUrl}/put/${id}`, { title, text});
+        alert("Gemt!");
+    } catch (error) {
+        alert("Kunne ikke gemme: " + error.message)
+    }
+}
