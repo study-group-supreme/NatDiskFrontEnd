@@ -23,7 +23,7 @@ function startEdit(id) {
 //Gemme redigering
 async function saveBlock(id) {
     const text = document.getElementById(`text-${id}`).value;
-    await apiPut(`${baseApiUrl}/putTextBlock/${id}`, { text });
+    await apiPut(`${baseApiUrl}/textblock/put/${id}`, { text });
     loadHome();
 }
 //Viser home/newsletter
@@ -73,7 +73,7 @@ async function saveNewHome() {
         return;
     }
 
-    const result = await apiPost(`${baseApiUrl}/postTextBlock`, {
+    const result = await apiPost(`${baseApiUrl}/textblock/post`, {
         text,
         page: { id: 2 }
     });
@@ -87,7 +87,7 @@ async function saveNewHome() {
 async function removeTextBlock(id) {
     if(!confirm("Slet denne block?")) return;
     try {
-        const result = await apiDelete(`${baseApiUrl}/deleteTextBlock/${id}`);
+        const result = await apiDelete(`${baseApiUrl}/textblock/delete/${id}`);
         if (result && result.error){
             alert("Kunne ikke slette " + result.error)
             return;
@@ -99,6 +99,6 @@ async function removeTextBlock(id) {
 }
 //Henter alle textblocke med pageid 2
 async function loadHome() {
-    const blocks = await apiGet(`${baseApiUrl}/getTextBlock?pageId=2`);
+    const blocks = await apiGet(`${baseApiUrl}/textblock/get?pageId=2`);
     renderHome(blocks);
 }

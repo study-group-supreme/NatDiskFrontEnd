@@ -38,7 +38,7 @@ async function saveEvent(event) {
         venue: {id: Number(document.getElementById("venue").value)}
     };
 
-    const result = await apiPost(`${baseApiUrl}/postEvent`, body);
+    const result = await apiPost(`${baseApiUrl}/event/post`, body);
     location.reload();
 
     if (result === null) {
@@ -50,7 +50,7 @@ async function saveEvent(event) {
 }
 
 async function displayEvents() {
-    const events = await apiGet(`${baseApiUrl}/getEvent`);
+    const events = await apiGet(`${baseApiUrl}/event/get`);
 
     document.getElementById("all-events").innerHTML = events
         .map(event => `
@@ -70,7 +70,7 @@ async function loadEvents() {
     renderEvents();
 
     //Henter typer og venues
-    const types = await apiGet(`${baseApiUrl}/getEventType`);
+    const types = await apiGet(`${baseApiUrl}/eventtype/get`);
     const venues = await apiGet(`${baseApiUrl}/venues/true`);
 
     //Putter dem ind i dropdown
