@@ -1,23 +1,3 @@
-// Temporary test data. Same shape as the JSON from the backend (Venue -> address -> city).
-// Removed in step 3, when we fetch from GET /api/venues instead.
-const testVenues = [
-    {
-        id: 1, name: "Vega", capacity: 1500, venueUrl: "https://vega.dk", active: true,
-        address: { streetName: "Enghavevej", streetNumber: "40",
-            city: { zip: "1674", name: "København V" } }
-    },
-    {
-        id: 2, name: "Pumpehuset", capacity: 600, venueUrl: "https://pumpehuset.dk", active: true,
-        address: { streetName: "Studiestræde", streetNumber: "52",
-            city: { zip: "1554", name: "København V" } }
-    },
-    {
-        id: 3, name: "Train", capacity: 250, venueUrl: "https://train.dk", active: true,
-        address: { streetName: "Toldbodgade", streetNumber: "6",
-            city: { zip: "8000", name: "Aarhus C" } }
-    }
-];
-
 /**
  * I guessed the thresholds, we can edit!
  * @param capacity
