@@ -25,7 +25,8 @@ function renderVenueRow(venue) {
 }
 
 function loadVenues() {
-    const rows = testVenues.map(venue => renderVenueRow(venue)).join("");
+    const venues = await apiGet("http://localhost:8080/api/venues");
+    const rows = venues.map(venue => renderVenueRow(venue)).join("");
 
     document.getElementById("app").innerHTML = `
         <h1>Venues</h1>
