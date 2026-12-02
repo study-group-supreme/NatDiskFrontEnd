@@ -1,10 +1,10 @@
 async function loadAbout() {
-    const blocks = await apiGet(baseApiUrl + "/get?pageId=3");
+    const blocks = await apiGet(baseApiUrl + "/textblock/get?pageId=3");
     renderAbout(blocks);
 }
 
 async function loadAboutEdit() {
-    const blocks = await apiGet(baseApiUrl + "/get?pageId=3");
+    const blocks = await apiGet(baseApiUrl + "/textblock/get?pageId=3");
     renderAboutEdit(blocks);
 }
 
@@ -42,7 +42,7 @@ async function saveAboutBlock(id) {
     const text = document.getElementById(`about-text-${id}`).value;
 
     try {
-        await apiPut(`${baseApiUrl}/put/${id}`, { title, text});
+        await apiPut(`${baseApiUrl}/textblock/put/${id}`, { title, text});
         alert("Gemt!");
     } catch (error) {
         alert("Kunne ikke gemme: " + error.message)
