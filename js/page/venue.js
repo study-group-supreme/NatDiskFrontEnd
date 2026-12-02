@@ -24,7 +24,7 @@ function renderVenueRow(venue) {
         </tr>`;
 }
 
-function loadVenues() {
+async function loadVenues() {
     const venues = await apiGet("http://localhost:8080/api/venues");
     const rows = venues.map(venue => renderVenueRow(venue)).join("");
 
