@@ -47,8 +47,8 @@ async function loadVenues() {
             <input type="text" id="venue-number" required>
             <label for="venue-zip">Postnummer</label>
             <input type="text" id="venue-zip" required>
-            <label for="description">Beskrivelse</label>
-            <input type="text" id="venue-description">
+            <label for="venue-description">Beskrivelse</label>
+            <textarea id="venue-description" rows="6"></textarea>
 
             <button type="submit">Opret</button>
         </form>
@@ -86,7 +86,8 @@ async function createVenue(event) {
         venueUrl: document.getElementById("venue-url").value,
         streetName: document.getElementById("venue-street").value,
         streetNumber: document.getElementById("venue-number").value,
-        zip: document.getElementById("venue-zip").value
+        zip: document.getElementById("venue-zip").value,
+        description: document.getElementById("venue-description").value
     };
 
     const created = await apiPost("http://localhost:8080/api/venues", venue);

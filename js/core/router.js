@@ -1,12 +1,13 @@
-function navigate(page) {
+function navigate(page, id) {
     if (page === "faq") loadFaq();
     else if (page === "venues") loadVenues();
+    else if (page === "venue") loadVenueDetail(id);
     else loadHome();
 }
 
 function router() {
-    const page = location.hash.replace("#", "") || "home";
-    navigate(page);
+    const [page, id] = location.hash.replace("#", "").split("/");
+    navigate(page || "home", id);
 }
 
 window.addEventListener("hashchange", router);
