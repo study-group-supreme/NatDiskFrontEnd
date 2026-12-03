@@ -47,6 +47,8 @@ async function loadVenues() {
             <input type="text" id="venue-number" required>
             <label for="venue-zip">Postnummer</label>
             <input type="text" id="venue-zip" required>
+            <label for="description">Beskrivelse</label>
+            <input type="text" id="venue-description">
 
             <button type="submit">Opret</button>
         </form>
