@@ -10,6 +10,7 @@ function navigate(page) {
 function router() {
     const page = location.hash.replace("#", "") || "home";
     navigate(page);
+    updateUi();
 }
 
 window.addEventListener("hashchange", router);
