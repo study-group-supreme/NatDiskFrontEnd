@@ -7,8 +7,8 @@ function renderFAQ(blocks) {
             <summary>${block.title}</summary>
             <div id="faq-body-${block.id}">
                 <p>${block.text}</p>
-                <button onclick="startEditFaq(${block.id})">Rediger</button>
-                <button onclick="removeTextBlock(${block.id})">Slet tekst</button>
+                <button class="admin-only" onclick="startEditFaq(${block.id})">Rediger</button>
+                <button class="admin-only" onclick="removeTextBlock(${block.id})">Slet tekst</button>
             </div>
         </details>
     `).join("");
@@ -16,7 +16,7 @@ function renderFAQ(blocks) {
     //Tegner siden
     document.getElementById("app").innerHTML = `
         <h1>FAQ</h1>
-        <button onclick="startAddFaq()">Tilføj</button>
+        <button class="admin-only" onclick="startAddFaq()">Tilføj</button>
         <div id="faq-add"></div>
         ${items}
     `;

@@ -105,3 +105,6 @@ nav .nav-button:hover {
     color: orange;
     background: none;
 }
+body:not(.logged-in) .admin-only {
+    display: none;
+}

@@ -21,10 +21,7 @@ function logout() {
 }
 
 function updateUi(){
-    const loggedIn = getToken() !== null;
-    document.querySelectorAll(".admin-only").forEach(element => {
-        element.hidden = !loggedIn;
-    });
+    document.body.classList.toggle("logged-in", getToken() !== null);
 }
 
 function saveToken(token){
