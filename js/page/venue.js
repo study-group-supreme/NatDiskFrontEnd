@@ -18,10 +18,9 @@ function renderVenueRow(venue) {
     const a = venue.address;
     return `
         <tr>
-            <td><a href="${venue.venueUrl}" target="_blank">${venue.name}</a></td>
+            <td><a href="#venue/${venue.id}">${venue.name}</a></td>
             <td>${sizeLabel(venue.capacity)}</td>
             <td>${a.streetName} ${a.streetNumber}, ${a.city.zip} ${a.city.name}</td>
-            <td><a href="#venue/${venue.id}">${venue.name}</a></td>
         </tr>`;
 }
 
