@@ -18,7 +18,7 @@ function renderVenueRow(venue) {
     const a = venue.address;
     return `
         <tr>
-            <td><a href="#venue/${venue.id}">${venue.name}</a></td>
+            <td class="venue-link" onclick="loadVenueDetail(${venue.id})">${venue.name}</td>
             <td>${sizeLabel(venue.capacity)}</td>
             <td>${a.streetName} ${a.streetNumber}, ${a.city.zip} ${a.city.name}</td>
         </tr>`;
@@ -80,7 +80,7 @@ async function loadVenueDetail(id) {
         const venue = await apiGet(`${baseApiUrl}/venues/details/${id}`);
         const a = venue.address;
         app.innerHTML = `
-            <a href="#venues">Tilbage til venues</a>
+            <button onclick="loadVenues()">Tilbage til venues</button>
             <h1>${venue.name}</h1>
             <p>${sizeLabel(venue.capacity)} venue, plads til ${venue.capacity}</p>
             <p>${a.streetName} ${a.streetNumber}, ${a.city.zip} ${a.city.name}</p>
@@ -88,7 +88,7 @@ async function loadVenueDetail(id) {
             ${venue.venueUrl ? `<a href="${venue.venueUrl}" target="_blank">Besøg hjemmeside</a>` : ""}
         `;
     } catch (error) {
-        app.innerHTML = `<p>Kunne ikke finde venue.</p><a href="#venues">Tilbage til venues</a>`;
+        app.innerHTML = `<p>Kunne ikke finde venue.</p><button onclick="loadVenues()">Tilbage til venues</button>`;
     }
 }
 
