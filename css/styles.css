@@ -92,3 +92,8 @@ button:hover{
     font-weight: 600;
     margin: 16px 0;
 }
+
+.venue-link {
+    cursor: pointer;
+    color: orange;
+}
