@@ -125,3 +125,93 @@ nav .nav-button:hover {
 body:not(.logged-in) .admin-only {
     display: none;
 }
+
+
+/* ===== Venue pages, wireframe layout (demo) ===== */
+
+/* Shared: a grey "picture comes here" box */
+.placeholder {
+    background: #22272d;
+    border: 2px dashed #555;
+    color: #888;
+    aspect-ratio: 4 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+}
+
+/* Venue list: infobox with a frame */
+.infobox {
+    border: 1px solid #555;
+    padding: 16px 24px;
+    margin: 16px 0 32px;
+    min-height: 100px;
+}
+
+/* Venue list: table with lines, full width */
+.venue-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.venue-table th,
+.venue-table td {
+    border: 1px solid #555;
+    padding: 14px 18px;
+    text-align: left;
+}
+
+.venue-table th {
+    color: orange;
+}
+
+/* Venue details: top box with name + description */
+.venue-hero {
+    border: 1px solid #555;
+    padding: 24px 32px 32px;
+    margin: 16px 0 24px;
+    text-align: center;
+}
+
+.venue-hero h1 {
+    display: inline-block;
+    border: 1px solid #555;
+    padding: 8px 48px;
+}
+
+/* Venue details: pictures on the left (2/3), events on the right (1/3) */
+.venue-bottom {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+}
+
+.image-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.upcoming {
+    border: 1px solid #555;
+    padding: 16px 24px;
+}
+
+/* About page: text left, pictures + video right (demo) */
+.about-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-top: 16px;
+}
+
+.about-text {
+    border: 1px solid #555;
+    padding: 16px 24px;
+}
+
+.video-placeholder {
+    aspect-ratio: 16 / 9;
+    margin-top: 24px;
+}

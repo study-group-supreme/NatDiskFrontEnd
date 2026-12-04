@@ -18,8 +18,21 @@ function renderAbout(blocks) {
     `).join("");
 
     document.getElementById("app").innerHTML = `
-    ${items}
-    `;
+    <div class="about-layout">
+        <div class="about-text">
+            ${items}
+        </div>
+        <div>
+            <div class="image-grid">
+                <div class="placeholder">Billede</div>
+                <div class="placeholder">Billede</div>
+                <div class="placeholder">Billede</div>
+                <div class="placeholder">Billede</div>
+            </div>
+            <div class="placeholder video-placeholder">YouTube video</div>
+        </div>
+    </div>
+`;
 }
 
 function renderAboutEdit(blocks) {

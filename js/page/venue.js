@@ -31,7 +31,7 @@ async function loadVenues() {
     document.getElementById("app").innerHTML = `
         <h1>Venues</h1>
         
-        <details class="admin-panel">
+        <details class="admin-panel admin-only">
             <summary>+ Opret venue</summary>
             <form id="venue-form">
 
@@ -80,13 +80,29 @@ async function loadVenueDetail(id) {
         const venue = await apiGet(`${baseApiUrl}/venues/details/${id}`);
         const a = venue.address;
         app.innerHTML = `
-            <button onclick="loadVenues()">Tilbage til venues</button>
-            <h1>${venue.name}</h1>
-            <p>${sizeLabel(venue.capacity)} venue, plads til ${venue.capacity}</p>
-            <p>${a.streetName} ${a.streetNumber}, ${a.city.zip} ${a.city.name}</p>
-            <section><p>${venue.description || "Ingen beskrivelse endnu."}</p></section>
-            ${venue.venueUrl ? `<a href="${venue.venueUrl}" target="_blank">Besøg hjemmeside</a>` : ""}
-        `;
+    <button onclick="loadVenues()">Tilbage til venues</button>
+
+    <section class="venue-hero">
+        <h1>${venue.name}</h1>
+        <p>${sizeLabel(venue.capacity)} venue, plads til ${venue.capacity}</p>
+        <p>${a.streetName} ${a.streetNumber}, ${a.city.zip} ${a.city.name}</p>
+        <p>${venue.description || "Ingen beskrivelse endnu."}</p>
+        ${venue.venueUrl ? `<a href="${venue.venueUrl}" target="_blank">Besøg hjemmeside</a>` : ""}
+    </section>
+
+    <div class="venue-bottom">
+        <div class="image-grid">
+            <div class="placeholder">Billede</div>
+            <div class="placeholder">Billede</div>
+            <div class="placeholder">Billede</div>
+            <div class="placeholder">Billede</div>
+        </div>
+        <aside class="upcoming">
+            <h2>Kommende events</h2>
+            <p>Kommer snart</p>
+        </aside>
+    </div>
+`;
     } catch (error) {
         app.innerHTML = `<p>Kunne ikke finde venue.</p><button onclick="loadVenues()">Tilbage til venues</button>`;
     }
