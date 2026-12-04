@@ -84,3 +84,7 @@ footer{
 button:hover{
     background: white;
 }
+
+body:not(.logged-in) .admin-only {
+    display: none;
+}
