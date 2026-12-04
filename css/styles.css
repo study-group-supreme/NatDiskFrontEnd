@@ -85,6 +85,10 @@ button:hover{
     background: white;
 }
 
+body:not(.logged-in) .admin-only {
+    display: none;
+}
+
 /* Venues: the "+ Opret venue" fold-out (NAT-20) */
 .admin-panel summary {
     cursor: pointer;
