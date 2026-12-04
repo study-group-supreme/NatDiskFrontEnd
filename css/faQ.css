@@ -1,0 +1,19 @@
+details {
+    border: 1px solid #ddd;
+    padding: 20px 30px;
+    margin-bottom: 12px;
+    color: orange;
+}
+
+details[open] {
+    background: gray;
+}
+
+summary {
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+details p {
+    color: white;
+}
