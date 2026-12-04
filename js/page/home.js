@@ -4,8 +4,8 @@ function renderBlock(block) {
     return `
         <section id="block-${block.id}">
             <p>${block.text}</p>
-            <button onclick="startEdit(${block.id})">Rediger</button>
-            <button onclick="removeTextBlock(${block.id})">Slet tekst</button>
+            <button class="admin-only" onclick="startEdit(${block.id})">Rediger</button>
+            <button class="admin-only" onclick="removeTextBlock(${block.id})">Slet tekst</button>
         </section>`;
 }
 //Redigeringside for textblock

@@ -3,12 +3,14 @@ function navigate(page) {
     else if (page === "events") loadEvents();
     else if (page === "about") loadAbout();
     else if (page === "venues") loadVenues();
+    else if (page === "admin-login") renderLoginPage();
     else loadHome();
 }
 
 function router() {
     const page = location.hash.replace("#", "") || "home";
     navigate(page);
+    updateUi();
 }
 
 window.addEventListener("hashchange", router);

@@ -101,3 +101,27 @@ body:not(.logged-in) .admin-only {
     cursor: pointer;
     color: orange;
 }
+
+[hidden] { display: none !important; }
+
+.nav-button{
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+}
+nav a,
+nav .nav-button {
+    color: white;
+    text-decoration: none;
+    margin-right: 16px;
+}
+nav a:hover,
+nav .nav-button:hover {
+    color: orange;
+    background: none;
+}
+body:not(.logged-in) .admin-only {
+    display: none;
+}

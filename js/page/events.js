@@ -1,7 +1,7 @@
 function renderEvents() {
     document.getElementById("app").innerHTML = `
     <h1>Opret et event</h1>
-    <form id="create-event">
+    <form class="admin-only" id="create-event">
     <label for="title">Title</label>
     <input type="text" id="title" name="title" required>
     <label for="description">Beskrivelse</label>

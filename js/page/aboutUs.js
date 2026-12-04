@@ -13,7 +13,7 @@ function renderAbout(blocks) {
         <section>
             <h1>${block.title}</h1>
             <p>${block.text}</p>
-            <button type="button" onclick="loadAboutEdit()">Rediger</button>
+            <button class="admin-only" type="button" onclick="loadAboutEdit()">Rediger</button>
         </section>
     `).join("");
 
