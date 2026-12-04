@@ -25,7 +25,7 @@ function renderVenueRow(venue) {
 }
 
 async function loadVenues() {
-    const venues = await apiGet("http://localhost:8080/api/venues");
+    const venues = await apiGet(`${baseApiUrl}/venues`);
     const rows = venues.map(venue => renderVenueRow(venue)).join("");
 
     document.getElementById("app").innerHTML = `
@@ -77,7 +77,7 @@ async function loadVenueDetail(id) {
     const app = document.getElementById("app");
 
     try {
-        const venue = await apiGet(`http://localhost:8080/api/venues/details/${id}`);
+        const venue = await apiGet(`${baseApiUrl}/venues/details/${id}`);
         const a = venue.address;
         app.innerHTML = `
             <a href="#venues">Tilbage til venues</a>
@@ -109,7 +109,7 @@ async function createVenue(event) {
         description: document.getElementById("venue-description").value
     };
 
-    const created = await apiPost("http://localhost:8080/api/venues", venue);
+    const created = await apiPost(`${baseApiUrl}/venues`, venue, venue);
     const message = document.getElementById("venue-message");
 
     if (created) {
