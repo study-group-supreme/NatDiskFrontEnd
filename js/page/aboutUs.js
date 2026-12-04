@@ -13,7 +13,7 @@ function renderAbout(blocks) {
         <section>
             <h1>${block.title}</h1>
             <p>${block.text}</p>
-            <button hidden class="admin-only" onclick="loadAboutEdit()">Rediger</button>
+            <button type="button" onclick="loadAboutEdit()">Rediger</button>
         </section>
     `).join("");
 
@@ -45,6 +45,7 @@ async function saveAboutBlock(id) {
     try {
         await apiPut(`${baseApiUrl}/textblock/put/${id}`, { title, text});
         alert("Gemt!");
+        loadAbout();
     } catch (error) {
         alert("Kunne ikke gemme: " + error.message)
     }
