@@ -21,6 +21,7 @@ function renderVenueRow(venue) {
             <td><a href="${venue.venueUrl}" target="_blank">${venue.name}</a></td>
             <td>${sizeLabel(venue.capacity)}</td>
             <td>${a.streetName} ${a.streetNumber}, ${a.city.zip} ${a.city.name}</td>
+            <td><a href="#venue/${venue.id}">${venue.name}</a></td>
         </tr>`;
 }
 
@@ -72,6 +73,25 @@ async function loadVenues() {
 
 
 document.getElementById("venue-form").addEventListener("submit", createVenue);}
+
+async function loadVenueDetail(id) {
+    const app = document.getElementById("app");
+
+    try {
+        const venue = await apiGet(`http://localhost:8080/api/venues/details/${id}`);
+        const a = venue.address;
+        app.innerHTML = `
+            <a href="#venues">Tilbage til venues</a>
+            <h1>${venue.name}</h1>
+            <p>${sizeLabel(venue.capacity)} venue, plads til ${venue.capacity}</p>
+            <p>${a.streetName} ${a.streetNumber}, ${a.city.zip} ${a.city.name}</p>
+            <section><p>${venue.description || "Ingen beskrivelse endnu."}</p></section>
+            ${venue.venueUrl ? `<a href="${venue.venueUrl}" target="_blank">Besøg hjemmeside</a>` : ""}
+        `;
+    } catch (error) {
+        app.innerHTML = `<p>Kunne ikke finde venue.</p><a href="#venues">Tilbage til venues</a>`;
+    }
+}
 
 async function createVenue(event) {
     event.preventDefault();
