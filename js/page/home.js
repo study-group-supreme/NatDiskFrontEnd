@@ -123,7 +123,7 @@ async function createNewsletterReceiver(event) {
             alert("Kunne ikke tilmelde. Prøv igen.");
             return;
         }
-        alert("Tak for din tilmelding!");
+        alert("Tak for din tilmelding! " + "Der er blevet sendt en bekræftelses mail til " + receiver.email);
         form.reset();
     } catch (error) {
         alert("Kunne ikke tilmelde. Prøv igen.");
