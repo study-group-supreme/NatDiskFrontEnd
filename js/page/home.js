@@ -99,7 +99,7 @@ async function removeTextBlock(id) {
             alert("Kunne ikke slette " + result.error);
             return;
         }
-        loadHome();
+       updateUi();
     } catch (error) {
         alert("Kunne ikke slette: " + error.message);
     }
