@@ -2,7 +2,7 @@
 function renderBlock(block) {
     return `
         <section id="block-${block.id}">
-            <p style="white-space: pre-line">${block.text}</p>
+            <p>${block.text}</p>
             <button class="admin-only" onclick="startEdit(${block.id})">Rediger</button>
             <button class="admin-only" onclick="removeTextBlock(${block.id})">Slet tekst</button>
         </section>`;
