@@ -126,7 +126,6 @@ async function createNewsletterReceiver(event) {
         alert("Tak for din tilmelding!");
         form.reset();
     } catch (error) {
-        console.error("Kunne ikke tilmelde:", error);
         alert("Kunne ikke tilmelde. Prøv igen.");
     }
 }
