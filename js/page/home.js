@@ -112,7 +112,7 @@ async function createNewsletterReceiver(event) {
 
     const receiver = {
         name: document.getElementById("name").value,
-        zip: document.getElementById("zip").value, // String, ikke Number
+        zip: document.getElementById("zip").value,
         email: document.getElementById("email").value,
         phone: document.getElementById("phone").value || null,
     };
