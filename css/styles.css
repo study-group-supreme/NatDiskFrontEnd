@@ -148,10 +148,23 @@ body:not(.logged-in) .admin-only {
     z-index: -1;
     pointer-events: none;
 }
-.newsletter-panel summary {
+#newsletter-section {
+    margin-top: 350px;
+    padding: 40px;
+}
+.newsletter-button {
+    display: block;
+    margin: 0 auto;
+    background-color: rgba(255, 165, 0, 0.5);
+    color: orange;
+    border: 2px solid orange;
+    border-radius: 8px;
+    padding: 16px 32px;
+    font-size: 1.2rem;
     cursor: pointer;
-    background-color: transparent;
-    font-weight: 600;
-    margin: 16px 0;
-    text-align: center;
+}
+
+.newsletter-button:hover {
+    background-color: orange;
+    color: white;
 }

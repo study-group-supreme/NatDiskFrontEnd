@@ -37,14 +37,25 @@ function renderHome(blocks) {
         : blocks.map(block => renderBlock(block)).join("");
 
     document.getElementById("app").innerHTML = `
-<iframe id="bg-video"
+    <iframe id="bg-video"
         src="https://www.youtube.com/embed/TrwTId8UZNk?autoplay=1&mute=1&loop=1&playlist=TrwTId8UZNk&controls=0&playsinline=1"
-        title="Baggrundsvideo" frameBorder="0"
-        allow="autoplay; encrypted-media"></iframe>
-        
-        <h2 id="newsletter-title">Tilmeld dig vores medlemsdatabase, og få invitationerne i tide!</h2>
-<details class="newsletter-panel"> 
-<summary>Medlemsdatabase</summary>
+        title="Baggrundsvideo"
+        frameBorder="0"
+        allow="autoplay; encrypted-media">
+    </iframe>
+
+    <h2 id="newsletter-title">
+        Tilmeld dig vores medlemsdatabase, og få invitationerne i tide!
+    </h2>
+
+    <button class="newsletter-button" onclick="scrollToNewsletter()">
+        Tilmeld medlemsdatabase
+    </button>
+
+    ${items}
+
+    <section id="newsletter-section">
+
         <form id="newsletter-form">
             <label for="name">Fulde navn</label>
             <input type="text" id="name" name="name" required>
@@ -60,11 +71,8 @@ function renderHome(blocks) {
 
             <button type="submit">Indsend</button>
         </form>
-         </details>
-
-        ${items}
-       
-    `;
+    </section>
+`;
 
     document.getElementById("newsletter-form")
         .addEventListener("submit", createNewsletterReceiver);
@@ -136,6 +144,12 @@ async function createNewsletterReceiver(event) {
     } catch (error) {
         alert("Kunne ikke tilmelde. Prøv igen.");
     }
+}
+function scrollToNewsletter() {
+    document.getElementById("newsletter-form").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
 }
 
 //Henter alle textblocke med pageId 2
