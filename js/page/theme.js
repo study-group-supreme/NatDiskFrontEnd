@@ -16,8 +16,46 @@ async function loadThemes() {
     const themes = await apiGet(`${baseApiUrl}/eventtype/get`);
     const cards = themes.map(theme => renderThemeCard(theme)).join("");
 
+    /**
+     * admin-only hides create form unless logged in, as per css rule
+     * details/summary is the fold-out button same as on venues
+     */
     document.getElementById("app").innerHTML = `
         <h1>Temaer</h1>
-        <div id="theme-list">${cards}</div>
-    `
+        
+        <details class="admin-panel admin-only">
+        <summary>+ Opret tema</summary>
+        <form id="theme-form">
+            <label for="theme-title"></label>
+            <input type="text" id="theme-title" required>
+            <label for="theme-description">Beskrivelse</label>
+            <textarea id="theme-description" rows="6" required></textarea>
+            <label for="theme-playlist">Spotify playliste (link)</label>
+            <input type="url" id="theme-playlist">
+            <button type="submit">Opret</button>
+        </form>
+        <p id="theme-message"></p>
+        </details>
+        
+        <div id="theme-list">${cards}</div>`
+        document.getElementById("theme-form").addEventListener("submit", createTheme);
+}
+
+async function createTheme(event) {
+    event.preventDefault();
+
+    const theme = {
+        title: document.getElementById("theme-title").value,
+        description: document.getElementById("theme-description").value,
+        playlistUrl: document.getElementById("theme-playlist").value
+    };
+
+    const created = await apiPost(`${baseApiUrl}/eventtype/post`, theme);
+
+    if (created) {
+        loadThemes();
+    } else {
+        document.getElementById("theme-message").textContent =
+            "Kunne ikke oprette tema. Er du logget ind, og findes titlen allerede?";
+    }
 }
