@@ -44,6 +44,17 @@ form {
     gap: 6px;
     max-width: 700px;
     margin: 0 auto;
+    border: 2px solid orange;
+    border-radius: 10px;
+    padding: 24px 32px 32px;
+    box-sizing: border-box;
+    background-color: rgba(255, 165, 0, 0.5);
+}
+#newsletter-form {
+    border: 2px solid rgba(255, 165, 0, 0.5);
+    border-radius: 10px;
+    padding: 24px 32px 32px;
+    box-sizing: border-box;
 }
 
 form label {
@@ -124,4 +135,23 @@ nav .nav-button:hover {
 }
 body:not(.logged-in) .admin-only {
     display: none;
+}
+#bg-video {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 100vw;
+    height: 56.25vw;
+    min-height: 100vh;
+    min-width: 177.78vh;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+    pointer-events: none;
+}
+.newsletter-panel summary {
+    cursor: pointer;
+    background-color: transparent;
+    font-weight: 600;
+    margin: 16px 0;
+    text-align: center;
 }
