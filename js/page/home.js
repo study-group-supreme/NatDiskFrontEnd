@@ -88,7 +88,7 @@ async function saveNewHome() {
         alert("Kunne ikke tilføje tekst");
         return;
     }
-    loadHome();
+    updateUi();
 }
 
 async function removeTextBlock(id) {
