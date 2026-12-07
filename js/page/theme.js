@@ -1,0 +1,76 @@
+
+function toEmbedUrl(url) {
+    if (url.includes("/embed/")) return url;
+    return url.replace("open.spotify.com/", "open.spotify.com/embed/");
+}
+
+function renderPlaylist(playlistUrl) {
+    if (!playlistUrl) return "";
+    return `
+        <iframe style="border-radius:12px"
+                src="${toEmbedUrl(playlistUrl)}"
+                width="100%" height="352" frameBorder="0"
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy"></iframe>`;
+}
+/**
+ * Same pattern as loadVenueRow and loadVenues in venue.js
+ */
+function renderThemeCard(theme) {
+    return `
+    <section class="theme-card">
+        <h2>${theme.title}</h2>
+        <p>${theme.description}</p>
+        ${renderPlaylist(theme.playlistUrl)}
+    </section>
+    `;
+}
+
+async function loadThemes() {
+    const themes = await apiGet(`${baseApiUrl}/eventtype/get`);
+    const cards = themes.map(theme => renderThemeCard(theme)).join("");
+
+    /**
+     * admin-only hides create form unless logged in, as per css rule
+     * details/summary is the fold-out button same as on venues
+     */
+    document.getElementById("app").innerHTML = `
+        <h1>Temaer</h1>
+
+        <details class="admin-panel admin-only">
+        <summary>+ Opret tema</summary>
+        <form id="theme-form">
+            <label for="theme-title">Titel</label>
+            <input type="text" id="theme-title" required>
+            <label for="theme-description">Beskrivelse</label>
+            <textarea id="theme-description" rows="6" required></textarea>
+            <label for="theme-playlist">Spotify playliste (link)</label>
+            <input type="url" id="theme-playlist">
+            <button type="submit">Opret</button>
+        </form>
+        <p id="theme-message"></p>
+        </details>
+
+        <div id="theme-list">${cards}</div>`;
+
+    document.getElementById("theme-form").addEventListener("submit", createTheme);
+}
+
+async function createTheme(event) {
+    event.preventDefault();
+
+    const theme = {
+        title: document.getElementById("theme-title").value,
+        description: document.getElementById("theme-description").value,
+        playlistUrl: document.getElementById("theme-playlist").value
+    };
+
+    const created = await apiPost(`${baseApiUrl}/eventtype/post`, theme);
+
+    if (created) {
+        loadThemes();
+    } else {
+        document.getElementById("theme-message").textContent =
+            "Kunne ikke oprette tema. Er du logget ind, og findes titlen allerede?";
+    }
+}
