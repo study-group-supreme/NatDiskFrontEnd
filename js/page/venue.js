@@ -31,7 +31,7 @@ async function loadVenues() {
     document.getElementById("app").innerHTML = `
         <h1>Venues</h1>
         
-        <details class="admin-panel">
+        <details class="admin-panel admin-only">
             <summary>+ Opret venue</summary>
             <form id="venue-form">
 
@@ -85,7 +85,8 @@ async function loadVenueDetail(id) {
             <p>${sizeLabel(venue.capacity)} venue, plads til ${venue.capacity}</p>
             <p>${a.streetName} ${a.streetNumber}, ${a.city.zip} ${a.city.name}</p>
             <section><p>${venue.description || "Ingen beskrivelse endnu."}</p></section>
-            ${venue.venueUrl ? `<a href="${venue.venueUrl}" target="_blank">Besøg hjemmeside</a>` : ""}
+            ${venue.venueUrl ? `<a href="${venue.venueUrl}" target="_blank">Besøg hjemmeside</a>
+            <button class="admin-only" onclick="startEditVenue(${venue.id})">Rediger venue</button>` : ""}
         `;
     } catch (error) {
         app.innerHTML = `<p>Kunne ikke finde venue.</p><button onclick="loadVenues()">Tilbage til venues</button>`;
@@ -109,7 +110,7 @@ async function createVenue(event) {
         description: document.getElementById("venue-description").value
     };
 
-    const created = await apiPost(`${baseApiUrl}/venues`, venue, venue);
+    const created = await apiPost(`${baseApiUrl}/venues`, venue);
     const message = document.getElementById("venue-message");
 
     if (created) {
@@ -117,5 +118,66 @@ async function createVenue(event) {
         event.target.reset();
     } else {
         message.textContent = "Kunne ikke oprette venue. Tjek felterne."
+    }
+}
+
+async function startEditVenue(id) {
+    const venue = await apiGet(`${baseApiUrl}/venues/details/${id}`);
+    const a = venue.address;
+
+    document.getElementById("app").innerHTML = `
+        <h1>Rediger ${venue.name}</h1>
+        <form id="edit-venue-form" data-id="${venue.id}">
+            <label for="edit-venue-name">Navn</label>
+            <input type="text" id="edit-venue-name" required>
+            <label for="edit-venue-capacity">Kapacitet</label>
+            <input type="number" id="edit-venue-capacity" min="1" required>
+            <label for="edit-venue-url">Hjemmeside</label>
+            <input type="text" id="edit-venue-url">
+            <label for="edit-venue-street">Vejnavn</label>
+            <input type="text" id="edit-venue-street" required>
+            <label for="edit-venue-number">Husnummer</label>
+            <input type="text" id="edit-venue-number" required>
+            <label for="edit-venue-zip">Postnummer</label>
+            <input type="text" id="edit-venue-zip" required>
+            <label for="edit-venue-description">Beskrivelse</label>
+            <textarea id="edit-venue-description" rows="6"></textarea>
+            
+            <button type="submit">Gem</button>
+            <button type="button" onclick="loadVenueDetail(${venue.id})">Annuller</button>
+        </form>
+        <p id="edit-venue-message"></p>`;
+
+    document.getElementById("edit-venue-name").value = venue.name;
+    document.getElementById("edit-venue-capacity").value = venue.capacity;
+    document.getElementById("edit-venue-url").value = venue.venueUrl || "";
+    document.getElementById("edit-venue-street").value = a.streetName;
+    document.getElementById("edit-venue-number").value = a.streetNumber;
+    document.getElementById("edit-venue-zip").value = a.city.zip;
+    document.getElementById("edit-venue-description").value = venue.description || "";
+
+    document.getElementById("edit-venue-form").addEventListener("submit", saveVenueEdit);
+}
+
+async function saveVenueEdit(event) {
+    event.preventDefault();
+
+    const id = event.target.dataset.id;
+
+    const venue = {
+        name: document.getElementById("edit-venue-name").value,
+        capacity: Number(document.getElementById("edit-venue-capacity").value),
+        venueUrl: document.getElementById("edit-venue-url").value,
+        streetName: document.getElementById("edit-venue-street").value,
+        streetNumber: document.getElementById("edit-venue-number").value,
+        zip: document.getElementById("edit-venue-zip").value,
+        description: document.getElementById("edit-venue-description").value
+    };
+
+    try {
+        await apiPut(`${baseApiUrl}/venues/${id}`, venue);
+        loadVenueDetail(id);
+    } catch (error) {
+        document.getElementById("edit-venue-message").textContent = "Kunne ikke gemme: " + error.message;
     }
 }
