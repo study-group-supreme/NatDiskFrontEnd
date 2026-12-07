@@ -1,14 +1,14 @@
-//viser textblock
-//viser textblock
+//Viser textblock
 function renderBlock(block) {
     return `
         <section id="block-${block.id}">
-            <p>${block.text}</p>
+            <p style="white-space: pre-line">${block.text}</p>
             <button class="admin-only" onclick="startEdit(${block.id})">Rediger</button>
             <button class="admin-only" onclick="removeTextBlock(${block.id})">Slet tekst</button>
         </section>`;
 }
-//Redigeringside for textblock
+
+//Redigeringsside for textblock
 function startEdit(id) {
     const section = document.getElementById(`block-${id}`);
     const text = section.querySelector("p").textContent;
@@ -20,12 +20,14 @@ function startEdit(id) {
 
     document.getElementById(`text-${id}`).value = text;
 }
-//Gemme redigering
+
+//Gemmer redigering
 async function saveBlock(id) {
     const text = document.getElementById(`text-${id}`).value;
-    await apiPut(`${baseApiUrl}/textblock/put/${id}`, { text });
+    await apiPut(`${baseApiUrl}/textblock/put/${id}`, {text});
     loadHome();
 }
+
 //Viser home/newsletter
 function renderHome(blocks) {
     //Tilføj-knap hvis der ingen tekstblokke er
@@ -55,7 +57,11 @@ function renderHome(blocks) {
 
         ${items}
     `;
+
+    document.getElementById("newsletter-form")
+        .addEventListener("submit", createNewsletterReceiver);
 }
+
 //Viser tilføj-formular
 function startAddHome() {
     document.getElementById("home-add").innerHTML = `
@@ -75,29 +81,57 @@ async function saveNewHome() {
 
     const result = await apiPost(`${baseApiUrl}/textblock/post`, {
         text,
-        page: { id: 2 }
+        page: {id: 2}
     });
 
     if (result === null) {
         alert("Kunne ikke tilføje tekst");
         return;
     }
-    location.reload();
+    loadHome();
 }
+
 async function removeTextBlock(id) {
-    if(!confirm("Slet denne block?")) return;
+    if (!confirm("Slet denne block?")) return;
     try {
         const result = await apiDelete(`${baseApiUrl}/textblock/delete/${id}`);
-        if (result && result.error){
-            alert("Kunne ikke slette " + result.error)
+        if (result && result.error) {
+            alert("Kunne ikke slette " + result.error);
             return;
         }
-        location.reload();
-    } catch (error){
-        alert("Kunne ikke slette: " + error.message)
+        loadHome();
+    } catch (error) {
+        alert("Kunne ikke slette: " + error.message);
     }
 }
-//Henter alle textblocke med pageid 2
+
+//Tilmelder til nyhedsbrev
+async function createNewsletterReceiver(event) {
+    event.preventDefault();
+    const form = event.target;
+
+    const receiver = {
+        name: document.getElementById("name").value,
+        zip: document.getElementById("zip").value, // String, ikke Number
+        email: document.getElementById("email").value,
+        phone: document.getElementById("phone").value || null,
+    };
+
+    try {
+        const created = await apiPost(`${baseApiUrl}/newsletter/post`, receiver);
+        if (created === null) {
+            alert("Kunne ikke tilmelde. Prøv igen.");
+            return;
+        }
+        alert("Tak for din tilmelding!");
+        form.reset();
+    } catch (error) {
+        console.error("Kunne ikke tilmelde:", error);
+        alert("Kunne ikke tilmelde. Prøv igen.");
+    }
+}
+
+//Henter alle textblocke med pageId 2
 async function loadHome() {
     const blocks = await apiGet(`${baseApiUrl}/textblock/get?pageId=2`);
     renderHome(blocks);
