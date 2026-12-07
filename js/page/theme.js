@@ -13,11 +13,11 @@ function renderThemeCard(theme) {
 }
 
 async function loadThemes() {
-    const themes = await apiGet(`$(baseApiUrl)/eventType/get`);
-    const cards = theme.map(theme => renterThemeCard(theme)).join("");
+    const themes = await apiGet(`${baseApiUrl}/eventtype/get`);
+    const cards = themes.map(theme => renderThemeCard(theme)).join("");
 
     document.getElementById("app").innerHTML = `
         <h1>Temaer</h1>
-        <div id="theme-list">$(cards)</div>
+        <div id="theme-list">${cards}</div>
     `
 }
