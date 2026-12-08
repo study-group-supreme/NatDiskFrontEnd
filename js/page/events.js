@@ -10,7 +10,7 @@ function renderEvents() {
     <label for="startTime">Start tidspunkt</label>
     <input type="datetime-local" id="startTime" name="startTime" required>
     <label for="eventType">Tema</label>
-    <select id="eventType" name="eventType" required></select>
+    <select id="eventType" name="eventType"></select>
     <label for="venue">Vælg en venue</label>
     <select id="venue" name="venue"></select>
     <label for="ticketLink">Link til billet</label>
@@ -35,20 +35,19 @@ async function saveEvent(event) {
         description: document.getElementById("description").value,
         startTime: document.getElementById("startTime").value,
         ticketLink: document.getElementById("ticketLink").value,
-        soldOut: false,
-        eventType: {id: Number(document.getElementById("eventType").value)},
-        venue: {id: Number(document.getElementById("venue").value)}
+        isSoldOut: false,
+        eventTypeId: readEventTypeId(),
+        venueId: Number(document.getElementById("venue").value)
     };
 
-    const result = await apiPost(`${baseApiUrl}/event/post`, body);
-    location.reload();
+    const result = await apiPost(`${baseApiUrl}/event`, body);
 
     if (result === null) {
         alert("Kunne ikke oprette eventet");
         return;
     }
     alert("Event oprettet");
-    location.hash = "#events";
+    loadEvents();
 }
 
 async function displayEvents() {
@@ -77,9 +76,7 @@ async function loadEvents() {
     const venues = await apiGet(`${baseApiUrl}/venues/true`);
 
     //Putter dem ind i dropdown
-    document.getElementById("eventType").innerHTML = types
-        .map(t => `<option value="${t.id}">${t.title}</option>`)
-        .join("");
+    document.getElementById("eventType").innerHTML = eventTypeOptions(types);
 
     document.getElementById("venue").innerHTML = venues
         .map(v => `<option value="${v.id}">${v.name}</option>`)
@@ -108,7 +105,7 @@ function renderEditEvent(event, types, venues) {
     <label for="startTime">Start tidspunkt</label>
     <input type="datetime-local" id="startTime" name="startTime" required>
     <label for="eventType">Tema</label>
-    <select id="eventType" name="eventType" required></select>
+    <select id="eventType" name="eventType"></select>
     <label for="venue">Vælg en venue</label>
     <select id="venue" name="venue"></select>
     <label for="ticketLink">Link til billet</label>
@@ -119,9 +116,9 @@ function renderEditEvent(event, types, venues) {
     <button type="button" id="cancel-edit">Annuller</button>
 </form>
     `;
-    document.getElementById("eventType").innerHTML = types
-        .map(t => `<option value="${t.id}">${t.title}</option>`)
-        .join("");
+
+    document.getElementById("eventType").innerHTML = eventTypeOptions(types);
+
 
     document.getElementById("venue").innerHTML = venues
         .map(v => `<option value="${v.id}">${v.name}</option>`)
@@ -137,7 +134,7 @@ function renderEditEvent(event, types, venues) {
     document.getElementById("title").value = event.title;
     document.getElementById("description").value = event.description;
     document.getElementById("startTime").value = event.startTime.slice(0, 16);
-    document.getElementById("eventType").value = event.eventType?.id;
+    document.getElementById("eventType").value = event.eventType?.id ?? "";
     document.getElementById("venue").value = event.venue.id;
     document.getElementById("ticketLink").value = event.ticketLink;
     document.getElementById("soldOut").checked = event.soldOut;
@@ -153,15 +150,25 @@ async function saveEditedEvent(e, id) {
         description: document.getElementById("description").value,
         startTime: document.getElementById("startTime").value,
         ticketLink: document.getElementById("ticketLink").value,
-        soldOut: document.getElementById("soldOut").checked,
-        eventType: {id: Number(document.getElementById("eventType").value)},
-        venue: {id: Number(document.getElementById("venue").value)}
+        isSoldOut: document.getElementById("soldOut").checked,
+        eventTypeId: readEventTypeId(),
+        venueId: Number(document.getElementById("venue").value)
     };
 
     try {
-        await apiPut(`${baseApiUrl}/event/put/${id}`, body);
+        await apiPut(`${baseApiUrl}/event/${id}`, body);
         loadEvents();
     } catch (error) {
         alert("Kunne ikke gemme: " + error.message);
     }
+}
+
+function eventTypeOptions(types){
+    return `<option value="">Intet tema</option>` +
+        types.map(t => `<option value="${t.id}">${t.title}</option>`).join("");
+}
+
+function readEventTypeId() {
+    const value = document.getElementById("eventType").value;
+    return value === "" ? null : Number(value);
 }
