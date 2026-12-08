@@ -1,3 +1,28 @@
+/* josefin-sans-regular - latin */
+@font-face {
+    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: 'Josefin Sans';
+    font-style: normal;
+    font-weight: 400;
+    src: url('../fonts/josefin-sans-v34-latin-regular.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+/* josefin-sans-600 - latin */
+@font-face {
+    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: 'Josefin Sans';
+    font-style: normal;
+    font-weight: 600;
+    src: url('../fonts/josefin-sans-v34-latin-600.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+/* josefin-sans-700 - latin */
+@font-face {
+    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: 'Josefin Sans';
+    font-style: normal;
+    font-weight: 700;
+    src: url('../fonts/josefin-sans-v34-latin-700.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+
 body{
     background-color: black;
 }
@@ -25,7 +50,7 @@ body {
 body {
     background-color: #12161a;
     color: #e6e6e6;
-    font-family: "Montserrat", Arial, sans-serif;
+    font-family: "Josefin Sans", Arial, sans-serif;
 }
 
 .newsletter h2{
@@ -89,9 +114,30 @@ form button:hover {
 #newsletter-title{
     color: orange;
 }
-footer{
+
+footer {
     text-align: center;
+    margin-top: 60px;
+    padding: 24px 16px;
+    border-top: 1px solid #353535;
+    font-size: 0.9rem;
+    color: #999;
 }
+
+footer address {
+    font-style: normal;
+    line-height: 1.6;
+}
+
+footer a {
+    color: orange;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
 button:hover{
     background: white;
 }
