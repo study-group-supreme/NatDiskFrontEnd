@@ -4,6 +4,7 @@ function navigate(page) {
     else if (page === "about") loadAbout();
     else if (page === "venues") loadVenues();
     else if (page === "themes") loadThemes();
+    else if(page === "podcast") loadPodcast();
     else if (page === "admin-login") renderLoginPage();
     else loadHome();
 }
