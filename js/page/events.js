@@ -1,6 +1,7 @@
 function renderEvents() {
     document.getElementById("app").innerHTML = `
-    <h1>Opret et event</h1>
+<details class="admin-panel admin-only">
+<summary>Opret et event</summary>
     <form class="admin-only" id="create-event">
     <label for="title">Title</label>
     <input type="text" id="title" name="title" required>
@@ -17,6 +18,7 @@ function renderEvents() {
     
    <button type="submit">Opret</button>
    </form>
+   </details>
    <h1>Alle events</h1>
    <div id="all-events"></div>
 `
