@@ -280,3 +280,47 @@ body:not(.logged-in) .admin-only {
     -webkit-text-stroke: 8px black;
     paint-order: stroke fill;
 }
+
+
+/* Navbar dropdowns (Temaer, Venues) */
+.nav-dropdown {
+    position: relative;      /* the menu is positioned relative to this */
+    display: inline-block;
+    margin-right: 16px;
+}
+
+.nav-dropdown-label {
+    color: white;
+    cursor: pointer;
+}
+
+.dropdown-menu {
+    display: none;           /* hidden until hover */
+    position: absolute;      /* floats on top of the page, doesn't push it down */
+    top: 100%;               /* right below the label */
+    left: 0;
+    min-width: 200px;
+    padding: 8px 0;
+    background: #12161a;
+    border: 1px solid #555;
+    z-index: 10;             /* above the page content */
+}
+
+.nav-dropdown:hover .dropdown-menu {
+    display: block;          /* show while the mouse is over label OR menu */
+}
+
+.nav-dropdown:hover .nav-dropdown-label {
+    color: orange;
+}
+
+.dropdown-menu a {
+    display: block;          /* one link per line */
+    padding: 6px 16px;
+    margin-right: 0;         /* undo the "nav a" margin */
+}
+
+.dropdown-menu .menu-overview {
+    font-weight: 600;
+    border-bottom: 1px solid #555;
+}
