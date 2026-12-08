@@ -40,7 +40,7 @@ async function loadVenues() {
             <label for="venue-capacity">Kapacitet</label>
             <input type="number" id="venue-capacity" min="1" required>
             <label for="venue-url">Hjemmeside</label>
-            <input type="text" id="venue-url">
+            <input type="url" id="venue-url">
             <label for="venue-street">Vejnavn</label>
             <input type="text" id="venue-street" required>
             <label for="venue-number">Husnummer</label>
