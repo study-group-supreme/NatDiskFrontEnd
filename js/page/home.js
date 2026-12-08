@@ -38,13 +38,13 @@ function renderHome(blocks) {
 
     document.getElementById("app").innerHTML = `
     <iframe id="bg-video"
-        src="https://www.youtube.com/embed/TrwTId8UZNk?autoplay=1&mute=1&loop=1&playlist=TrwTId8UZNk&controls=0&playsinline=1"
+        src="https://www.youtube.com/embed/TrwTId8UZNk?autoplay=1&mute=1&loop=1&playlist=TrwTId8UZNk&controls=0&disablekb=1&fs=0&modestbranding=1&rel=0&iv_load_policy=3&playsinline=1"
         title="Baggrundsvideo"
         frameBorder="0"
         allow="autoplay; encrypted-media">
     </iframe>
 
-    <h2 id="newsletter-title">
+    <h2 class="homepageHead" id="newsletter-title">
         Tilmeld dig vores medlemsdatabase, og få invitationerne i tide!
     </h2>
 
@@ -52,7 +52,7 @@ function renderHome(blocks) {
         Tilmeld medlemsdatabase
     </button>
 
-    ${items}
+    <p class="textblockHome">${items}</p>
 
     <section id="newsletter-section">
 
