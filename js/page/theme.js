@@ -65,7 +65,7 @@ async function createTheme(event) {
         playlistUrl: document.getElementById("theme-playlist").value
     };
 
-    const created = await apiPost(`${baseApiUrl}/eventtype/post`, theme);
+    const created = await apiPost(`${baseApiUrl}/eventtype`, theme);
 
     if (created) {
         loadThemes();
