@@ -19,7 +19,7 @@ function renderPlaylist(playlistUrl) {
 function renderThemeCard(theme) {
     return `
     <section class="theme-card">
-        <h2>${theme.title}</h2>
+        <h2 class="venue-link" onclick="loadThemeDetail(${theme.id})">${theme.title}</h2>
         <p>${theme.description}</p>
         ${renderPlaylist(theme.playlistUrl)}
     </section>
@@ -72,5 +72,21 @@ async function createTheme(event) {
     } else {
         document.getElementById("theme-message").textContent =
             "Kunne ikke oprette tema. Er du logget ind, og findes titlen allerede?";
+    }
+}
+
+async function loadThemeDetail(id) {
+    const app = document.getElementById("app");
+
+    try {
+        const theme = await apiGet(`${baseApiUrl}/eventtype/get/${id}`);
+        app.innerHTML = `
+                <button onclick="loadThemes()">Tilbage til temaer</button>
+                <h1>${theme.title}</h1>
+                <section><p>${theme.description}</p></section>
+                ${renderPlaylist(theme.playlistUrl)}
+            `;
+    } catch (error) {
+        app.innerHTML = `<p>Kunne ikke finde tema.</p><button onclick="loadThemes()">Tilbage til temaer</button>`;
     }
 }
