@@ -133,7 +133,7 @@ async function startEditVenue(id) {
             <label for="edit-venue-capacity">Kapacitet</label>
             <input type="number" id="edit-venue-capacity" min="1" required>
             <label for="edit-venue-url">Hjemmeside</label>
-            <input type="text" id="edit-venue-url">
+            <input type="url" id="edit-venue-url">
             <label for="edit-venue-street">Vejnavn</label>
             <input type="text" id="edit-venue-street" required>
             <label for="edit-venue-number">Husnummer</label>
