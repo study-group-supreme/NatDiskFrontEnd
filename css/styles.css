@@ -44,6 +44,17 @@ form {
     gap: 6px;
     max-width: 700px;
     margin: 0 auto;
+    border: 2px solid orange;
+    border-radius: 10px;
+    padding: 24px 32px 32px;
+    box-sizing: border-box;
+    background-color: rgba(255, 165, 0, 0.5);
+}
+#newsletter-form {
+    border: 2px solid rgba(255, 165, 0, 0.5);
+    border-radius: 10px;
+    padding: 24px 32px 32px;
+    box-sizing: border-box;
 }
 
 form label {
@@ -124,4 +135,50 @@ nav .nav-button:hover {
 }
 body:not(.logged-in) .admin-only {
     display: none;
+}
+#bg-video {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 100vw;
+    height: 56.25vw;
+    min-height: 100vh;
+    min-width: 177.78vh;
+    transform: translate(-50%, -50%) scale(1.3);
+    z-index: -1;
+    pointer-events: none;
+}
+#newsletter-section {
+    margin-top: 100px;
+    padding: 40px;
+}
+.newsletter-button {
+    display: block;
+    margin: 0 auto;
+    background-color: black;
+    color: orange;
+    border: 2px solid orange;
+    border-radius: 16px;
+    padding: 32px 64px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    margin-top: 100px;
+}
+
+.newsletter-button:hover {
+    background-color: orange;
+    color: white;
+}
+.textblockHome{
+    margin-top: 300px;
+    border-radius: 5px;
+    display: block;
+}
+.homepageHead{
+    margin: 0 auto;
+    margin-top: 200px ;
+    text-align: center;
+    display: block;
+    -webkit-text-stroke: 8px black;
+    paint-order: stroke fill;
 }
