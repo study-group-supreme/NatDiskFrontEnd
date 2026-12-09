@@ -179,7 +179,7 @@ function readEventTypeId() {
 async function removeEvent(id) {
     if (!confirm("Slet dette event?")) return;
     try {
-        const result = await apiDelete(`${baseApiUrl}/event/delete/${id}`);
+        const result = await apiDelete(`${baseApiUrl}/event/${id}`);
         if (result && result.error) {
             alert("Kunne ikke slette " + result.error);
             return;
