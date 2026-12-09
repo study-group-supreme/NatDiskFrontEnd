@@ -65,7 +65,7 @@ async function displayEvents() {
                <p>Venue: ${event.venue ?
             `<span class="venue-link" onclick="location.hash='#venue/${event.venue.id}'">${event.venue.name}</span>`
             : "Ingen venue"}</p>
-            <p>Tema: ${event.eventType ? `<span class="venue-link" onclick="location.hash='#theme/${event.eventType.id}'">${event.eventType.title}</span>` : "Intet tema"}</p>
+            <p>Tema: ${event.eventType ? `<span class="theme-link" onclick="location.hash='#theme/${event.eventType.id}'">${event.eventType.title}</span>` : "Intet tema"}</p>
                 <button type="button" class=" admin-only" onclick="loadEditEvent(${event.id})">Rediger</button>
             </div>
         `)
