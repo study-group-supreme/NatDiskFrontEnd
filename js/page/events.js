@@ -13,6 +13,8 @@ function renderEvents() {
     <select id="eventType" name="eventType"></select>
     <label for="venue">Vælg en venue</label>
     <select id="venue" name="venue"></select>
+    <label for="eventType">Vælg et tema</label>
+    <select id="eventType" name="eventType"></select>
     <label for="ticketLink">Link til billet</label>
     <input type="url" id="ticketLink" name="ticketLink">
     
@@ -62,6 +64,7 @@ async function displayEvents() {
                 <p>${event.startTime}</p>
                 <p>Link til billetter</p>
                 <p>${event.ticketLink}</p>
+            <p>Tema: ${event.eventType ? `<span class="venue-link" onclick="loadThemeDetail(${event.eventType.id})">${event.eventType.title}</span>` : "Intet tema"}</p>
                 <button type="button" class=" admin-only" onclick="loadEditEvent(${event.id})">Rediger</button>
             </div>
         `)
