@@ -22,6 +22,7 @@ function renderThemeCard(theme) {
         <h2 class="venue-link" onclick="loadThemeDetail(${theme.id})">${theme.title}</h2>
         <p>${theme.description}</p>
         ${renderPlaylist(theme.playlistUrl)}
+        <button type="button" class="admin-only" onclick="loadEditTheme(${theme.id})">Rediger</button>
     </section>
     `;
 }
@@ -89,4 +90,9 @@ async function loadThemeDetail(id) {
     } catch (error) {
         app.innerHTML = `<p>Kunne ikke finde tema.</p><button onclick="loadThemes()">Tilbage til temaer</button>`;
     }
+}
+
+async function loadEditTheme(id) {
+    const theme = await apiGet(`${baseApiUrl}/eventtype/get/${id}`);
+    renderEditTheme(theme);
 }
