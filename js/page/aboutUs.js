@@ -1,13 +1,13 @@
 async function loadAbout() {
     const [blocks, images] = await Promise.all([
-        apiGet(baseApiUrl + "/textblock/get?pageId=3"),
-        getPageImages(3)
+        apiGet(baseApiUrl + `/textblock/get?pageId=${PAGE_IDS.about}`),
+        getPageImages(PAGE_IDS.about)
     ]);
     renderAbout(blocks, images);
 }
 
 async function loadAboutEdit() {
-    const blocks = await apiGet(baseApiUrl + "/textblock/get?pageId=3");
+    const blocks = await apiGet(baseApiUrl + `/textblock/get?pageId=${PAGE_IDS.about}`);
     renderAboutEdit(blocks);
 }
 
@@ -22,7 +22,7 @@ function renderAbout(blocks, images) {
 
     document.getElementById("app").innerHTML = `
     ${items}
-    ${renderGallery(images)}
+    ${renderGallery(images, { pageId: PAGE_IDS.about})}
     `;
 }
 
