@@ -101,7 +101,7 @@ function renderEditEvent(event, types, venues) {
     <label for="title">Titel</label>
     <input type="text" id="title" name="title" required>
     <label for="description">Beskrivelse</label>
-    <input type="text" id="description" name="description" required>
+    <textarea id="description" name="description" rows="6" required></textarea>
     <label for="startTime">Start tidspunkt</label>
     <input type="datetime-local" id="startTime" name="startTime" required>
     <label for="eventType">Tema</label>
