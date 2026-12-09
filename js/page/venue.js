@@ -71,13 +71,17 @@ async function loadVenues() {
     `;
 
 
-document.getElementById("venue-form").addEventListener("submit", createVenue);}
+    document.getElementById("venue-form").addEventListener("submit", createVenue);
+}
 
 async function loadVenueDetail(id) {
     const app = document.getElementById("app");
 
     try {
-        const venue = await apiGet(`${baseApiUrl}/venues/details/${id}`);
+        const [venue, images] = await Promise.all([
+            apiGet(`${baseApiUrl}/venues/details/${id}`),
+            getVenueImages(id)
+        ]);
         const a = venue.address;
         app.innerHTML = `
             <button onclick="loadVenues()">Tilbage til venues</button>
@@ -85,8 +89,9 @@ async function loadVenueDetail(id) {
             <p>${sizeLabel(venue.capacity)} venue, plads til ${venue.capacity}</p>
             <p>${a.streetName} ${a.streetNumber}, ${a.city.zip} ${a.city.name}</p>
             <section><p>${venue.description || "Ingen beskrivelse endnu."}</p></section>
-            ${venue.venueUrl ? `<a href="${venue.venueUrl}" target="_blank">Besøg hjemmeside</a>
-            <button class="admin-only" onclick="startEditVenue(${venue.id})">Rediger venue</button>` : ""}
+            ${venue.venueUrl ? `<a href="${venue.venueUrl}" target="_blank">Besøg hjemmeside</a>` : ""}
+            <button class="admin-only" onclick="startEditVenue(${venue.id})">Rediger venue</button> 
+            ${renderGallery(images, { venueId: id})}
         `;
     } catch (error) {
         app.innerHTML = `<p>Kunne ikke finde venue.</p><button onclick="loadVenues()">Tilbage til venues</button>`;

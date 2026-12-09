@@ -154,6 +154,6 @@ function scrollToNewsletter() {
 
 //Henter alle textblocke med pageId 2
 async function loadHome() {
-    const blocks = await apiGet(`${baseApiUrl}/textblock/get?pageId=2`);
+    const blocks = await apiGet(`${baseApiUrl}/textblock/get?pageId=${PAGE_IDS.home}`);
     renderHome(blocks);
 }

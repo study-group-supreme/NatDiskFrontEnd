@@ -75,16 +75,20 @@ async function createTheme(event) {
     }
 }
 
-async function loadThemeDetail(id) {
+async function loadThemeDetail(id, images) {
     const app = document.getElementById("app");
 
     try {
-        const theme = await apiGet(`${baseApiUrl}/eventtype/get/${id}`);
+        const [theme, images] = await Promise.all([
+            apiGet(`${baseApiUrl}/eventtype/get/${id}`),
+            getEventTypeImages(id)
+            ]);
         app.innerHTML = `
                 <button onclick="loadThemes()">Tilbage til temaer</button>
                 <h1>${theme.title}</h1>
                 <section><p>${theme.description}</p></section>
                 ${renderPlaylist(theme.playlistUrl)}
+                ${renderGallery(images, { eventTypeId: id})}
             `;
     } catch (error) {
         app.innerHTML = `<p>Kunne ikke finde tema.</p><button onclick="loadThemes()">Tilbage til temaer</button>`;
