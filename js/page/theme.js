@@ -19,7 +19,7 @@ function renderPlaylist(playlistUrl) {
 function renderThemeCard(theme) {
     return `
     <section class="theme-card">
-        <h2 class="venue-link" onclick="loadThemeDetail(${theme.id})">${theme.title}</h2>
+        <h2 class="venue-link" onclick="location.hash = '#theme/${theme.id}'">${theme.title}</h2>
         <p>${theme.description}</p>
         ${renderPlaylist(theme.playlistUrl)}
     </section>
@@ -75,7 +75,7 @@ async function createTheme(event) {
     }
 }
 
-async function loadThemeDetail(id, images) {
+async function loadThemeDetail(id) {
     const app = document.getElementById("app");
 
     try {
@@ -84,13 +84,13 @@ async function loadThemeDetail(id, images) {
             getEventTypeImages(id)
             ]);
         app.innerHTML = `
-                <button onclick="loadThemes()">Tilbage til temaer</button>
+                <button onclick="location.hash='#themes'">Tilbage til temaer</button>
                 <h1>${theme.title}</h1>
                 <section><p>${theme.description}</p></section>
                 ${renderPlaylist(theme.playlistUrl)}
                 ${renderGallery(images, { eventTypeId: id})}
             `;
     } catch (error) {
-        app.innerHTML = `<p>Kunne ikke finde tema.</p><button onclick="loadThemes()">Tilbage til temaer</button>`;
+        app.innerHTML = `<p>Kunne ikke finde tema.</p><button onclick="location.hash='#themes'">Tilbage til temaer</button>`;
     }
 }
