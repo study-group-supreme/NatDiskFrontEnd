@@ -9,8 +9,6 @@ function renderEvents() {
     <input type="text" id="description" name="description" required>
     <label for="startTime">Start tidspunkt</label>
     <input type="datetime-local" id="startTime" name="startTime" required>
-    <label for="eventType">Tema</label>
-    <select id="eventType" name="eventType"></select>
     <label for="venue">Vælg en venue</label>
     <select id="venue" name="venue"></select>
     <label for="eventType">Vælg et tema</label>
