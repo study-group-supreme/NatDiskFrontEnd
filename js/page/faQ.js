@@ -90,7 +90,7 @@ async function saveNewFaq() {
 
     const result = await apiPost(`${baseApiUrl}/textblock/post`, {
         title, text,
-        page: {id: 1}
+        page: {id: PAGE_IDS.faq}
     });
 
     if (result === null) {
