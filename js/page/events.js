@@ -114,6 +114,7 @@ function renderEditEvent(event, types, venues) {
     <input type="checkbox" id="soldOut">
     <button type="submit">Gem ændringer</button>
     <button type="button" id="cancel-edit">Annuller</button>
+    <button type="button" id="delete-event">Slet</button>
 </form>
     `;
 
@@ -129,6 +130,8 @@ function renderEditEvent(event, types, venues) {
 
     document.getElementById("cancel-edit")
         .addEventListener("click", loadEvents);
+
+    document.getElementById("delete-event").addEventListener("click", () => removeEvent(event.id));
 
 
     document.getElementById("title").value = event.title;
@@ -163,7 +166,7 @@ async function saveEditedEvent(e, id) {
     }
 }
 
-function eventTypeOptions(types){
+function eventTypeOptions(types) {
     return `<option value="">Intet tema</option>` +
         types.map(t => `<option value="${t.id}">${t.title}</option>`).join("");
 }
@@ -171,4 +174,18 @@ function eventTypeOptions(types){
 function readEventTypeId() {
     const value = document.getElementById("eventType").value;
     return value === "" ? null : Number(value);
+}
+
+async function removeEvent(id) {
+    if (!confirm("Slet dette event?")) return;
+    try {
+        const result = await apiDelete(`${baseApiUrl}/event/delete/${id}`);
+        if (result && result.error) {
+            alert("Kunne ikke slette " + result.error);
+            return;
+        }
+       loadEvents();
+    } catch (error) {
+        alert("Kunne ikke slette: " + error.message);
+    }
 }
