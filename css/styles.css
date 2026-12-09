@@ -1,3 +1,28 @@
+/* josefin-sans-regular - latin */
+@font-face {
+    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: 'Josefin Sans';
+    font-style: normal;
+    font-weight: 400;
+    src: url('../fonts/josefin-sans-v34-latin-regular.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+/* josefin-sans-600 - latin */
+@font-face {
+    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: 'Josefin Sans';
+    font-style: normal;
+    font-weight: 600;
+    src: url('../fonts/josefin-sans-v34-latin-600.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+/* josefin-sans-700 - latin */
+@font-face {
+    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: 'Josefin Sans';
+    font-style: normal;
+    font-weight: 700;
+    src: url('../fonts/josefin-sans-v34-latin-700.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+
 body{
     background-color: black;
 }
@@ -25,7 +50,7 @@ body {
 body {
     background-color: #12161a;
     color: #e6e6e6;
-    font-family: "Montserrat", Arial, sans-serif;
+    font-family: "Josefin Sans", Arial, sans-serif;
 }
 
 .newsletter h2{
@@ -44,6 +69,17 @@ form {
     gap: 6px;
     max-width: 700px;
     margin: 0 auto;
+    border: 2px solid orange;
+    border-radius: 10px;
+    padding: 24px 32px 32px;
+    box-sizing: border-box;
+    background-color: rgba(255, 165, 0, 0.5);
+}
+#newsletter-form {
+    border: 2px solid rgba(255, 165, 0, 0.5);
+    border-radius: 10px;
+    padding: 24px 32px 32px;
+    box-sizing: border-box;
 }
 
 form label {
@@ -78,9 +114,30 @@ form button:hover {
 #newsletter-title{
     color: orange;
 }
-footer{
+
+footer {
     text-align: center;
+    margin-top: 60px;
+    padding: 24px 16px;
+    border-top: 1px solid #353535;
+    font-size: 0.9rem;
+    color: #999;
 }
+
+footer address {
+    font-style: normal;
+    line-height: 1.6;
+}
+
+footer a {
+    color: orange;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
 button:hover{
     background: white;
 }
@@ -124,4 +181,102 @@ nav .nav-button:hover {
 }
 body:not(.logged-in) .admin-only {
     display: none;
+}
+#bg-video {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 100vw;
+    height: 56.25vw;
+    min-height: 100vh;
+    min-width: 177.78vh;
+    transform: translate(-50%, -50%) scale(1.3);
+    z-index: -1;
+    pointer-events: none;
+}
+#newsletter-section {
+    margin-top: 100px;
+    padding: 40px;
+}
+.newsletter-button {
+    display: block;
+    margin: 0 auto;
+    background-color: black;
+    color: orange;
+    border: 2px solid orange;
+    border-radius: 16px;
+    padding: 32px 64px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    margin-top: 100px;
+}
+
+.podcast-item p {
+    white-space: pre-line;
+}
+
+.podcast-list {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.podcast-item {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 24px;
+    width: 100%;
+}
+
+.podcast-player {
+    position: relative;
+    flex: 0 0 500px;
+    aspect-ratio: 1 / 1;
+}
+
+.podcast-player iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+.podcastButton {
+    display: inline-block;
+    background-color: black;
+    color: white;
+    border-color: orange;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+    margin-bottom: 50px;
+}
+
+.podcastButton:hover {
+    background-color: orange;
+    color: black;
+}
+.newsletter-button:hover {
+    background-color: orange;
+    color: white;
+}
+.textblockHome{
+    margin-top: 300px;
+    border-radius: 5px;
+    display: block;
+}
+.homepageHead{
+    margin: 0 auto;
+    margin-top: 200px ;
+    text-align: center;
+    display: block;
+    -webkit-text-stroke: 8px black;
+    paint-order: stroke fill;
 }
