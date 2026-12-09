@@ -13,8 +13,14 @@
     <a href="#faq">FAQ</a>
     <a href="#events">Events</a>
     <a href="#about">Historien om Natdisk</a>
-    <a href="#venues">Venues</a>
-    <a href="#themes">Temaer</a>
+    <div class="nav-dropdown">
+        <span class="nav-dropdown-label">Venues ▾</span>
+        <div class="dropdown-menu" id="venue-menu"></div>
+    </div>
+    <div class="nav-dropdown">
+        <span class="nav-dropdown-label">Temaer ▾</span>
+        <div class="dropdown-menu" id="theme-menu"></div>
+    </div>
     <a href="#podcast">Podcast</a>
     <a href="https://www.facebook.com/groups/262261257151847/?locale=da_DK" aria-label="Facebook gruppe">
         <i class="fa-brands fa-facebook"></i>
@@ -45,6 +51,7 @@
 <script src="js/page/theme.js"></script>
 <script src="js/page/podcast.js"></script>
 <script src="js/page/adminLogin.js"></script>
+<script src="js/core/navMenus.js"></script>
 <script src="js/core/router.js"></script>
 </body>
 </html>
