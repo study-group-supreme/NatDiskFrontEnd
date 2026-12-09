@@ -99,6 +99,6 @@ async function saveNewFaq() {
 
 //Viser faq siden
 async function loadFaq() {
-    const blocks = await apiGet(`${baseApiUrl}/textblock/get?pageId=1`);
+    const blocks = await apiGet(`${baseApiUrl}/textblock/get?pageId=${PAGE_IDS.faq}`);
     renderFAQ(blocks);
 }
