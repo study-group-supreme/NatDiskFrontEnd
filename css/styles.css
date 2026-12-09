@@ -158,6 +158,10 @@ body:not(.logged-in) .admin-only {
     cursor: pointer;
     color: orange;
 }
+.theme-link {
+    cursor: pointer;
+    color: orange;
+}
 
 [hidden] { display: none !important; }
 

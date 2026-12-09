@@ -9,10 +9,10 @@ function renderEvents() {
     <input type="text" id="description" name="description" required>
     <label for="startTime">Start tidspunkt</label>
     <input type="datetime-local" id="startTime" name="startTime" required>
-    <label for="eventType">Tema</label>
-    <select id="eventType" name="eventType"></select>
     <label for="venue">Vælg en venue</label>
     <select id="venue" name="venue"></select>
+    <label for="eventType">Vælg et tema</label>
+    <select id="eventType" name="eventType"></select>
     <label for="ticketLink">Link til billet</label>
     <input type="url" id="ticketLink" name="ticketLink">
     
@@ -62,6 +62,10 @@ async function displayEvents() {
                 <p>${event.startTime}</p>
                 <p>Link til billetter</p>
                 <p>${event.ticketLink}</p>
+               <p>Venue: ${event.venue ?
+            `<span class="venue-link" onclick="location.hash='#venue/${event.venue.id}'">${event.venue.name}</span>`
+            : "Ingen venue"}</p>
+            <p>Tema: ${event.eventType ? `<span class="theme-link" onclick="location.hash='#theme/${event.eventType.id}'">${event.eventType.title}</span>` : "Intet tema"}</p>
                 <button type="button" class=" admin-only" onclick="loadEditEvent(${event.id})">Rediger</button>
             </div>
         `)
@@ -121,9 +125,7 @@ function renderEditEvent(event, types, venues) {
     document.getElementById("eventType").innerHTML = eventTypeOptions(types);
 
 
-    document.getElementById("venue").innerHTML = venues
-        .map(v => `<option value="${v.id}">${v.name}</option>`)
-        .join("");
+    document.getElementById("venue").innerHTML = venueOptions(venues);
 
     document.getElementById("edit-event")
         .addEventListener("submit", (e) => saveEditedEvent(e, event.id));
@@ -171,6 +173,12 @@ function eventTypeOptions(types) {
         types.map(t => `<option value="${t.id}">${t.title}</option>`).join("");
 }
 
+function venueOptions(venues) {
+    return venues.map(v =>
+        `<option value="${v.id}">${v.name}</option>`
+    ).join("");
+}
+
 function readEventTypeId() {
     const value = document.getElementById("eventType").value;
     return value === "" ? null : Number(value);
@@ -184,7 +192,7 @@ async function removeEvent(id) {
             alert("Kunne ikke slette " + result.error);
             return;
         }
-       loadEvents();
+        loadEvents();
     } catch (error) {
         alert("Kunne ikke slette: " + error.message);
     }
