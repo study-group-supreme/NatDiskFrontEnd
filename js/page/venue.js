@@ -18,7 +18,7 @@ function renderVenueRow(venue) {
     const a = venue.address;
     return `
         <tr>
-            <td class="venue-link" onclick="loadVenueDetail(${venue.id})">${venue.name}</td>
+            <td class="venue-link" onclick="location.hash = '#venue/${venue.id}'">${venue.name}</td>
             <td>${sizeLabel(venue.capacity)}</td>
             <td>${a.streetName} ${a.streetNumber}, ${a.city.zip} ${a.city.name}</td>
         </tr>`;
@@ -84,7 +84,7 @@ async function loadVenueDetail(id) {
         ]);
         const a = venue.address;
         app.innerHTML = `
-            <button onclick="loadVenues()">Tilbage til venues</button>
+            <button onclick="location.hash= '#venues'">Tilbage til venues</button>
             <h1>${venue.name}</h1>
             <p>${sizeLabel(venue.capacity)} venue, plads til ${venue.capacity}</p>
             <p>${a.streetName} ${a.streetNumber}, ${a.city.zip} ${a.city.name}</p>
@@ -94,7 +94,7 @@ async function loadVenueDetail(id) {
             ${renderGallery(images, { venueId: id})}
         `;
     } catch (error) {
-        app.innerHTML = `<p>Kunne ikke finde venue.</p><button onclick="loadVenues()">Tilbage til venues</button>`;
+        app.innerHTML = `<p>Kunne ikke finde venue.</p><button onclick="location.hash= '#venues'">Tilbage til venues</button>`;
     }
 }
 
