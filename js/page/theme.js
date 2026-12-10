@@ -22,6 +22,7 @@ function renderThemeCard(theme) {
         <h2 class="venue-link" onclick="location.hash = '#theme/${theme.id}'">${theme.title}</h2>
         <p>${theme.description}</p>
         ${renderPlaylist(theme.playlistUrl)}
+        <button type="button" class="admin-only" onclick="loadEditTheme(${theme.id})">Rediger</button>
     </section>
     `;
 }
@@ -92,5 +93,53 @@ async function loadThemeDetail(id) {
             `;
     } catch (error) {
         app.innerHTML = `<p>Kunne ikke finde tema.</p><button onclick="location.hash='#themes'">Tilbage til temaer</button>`;
+    }
+}
+
+async function loadEditTheme(id) {
+    const theme = await apiGet(`${baseApiUrl}/eventtype/get/${id}`);
+    renderEditTheme(theme);
+}
+
+function renderEditTheme(theme) {
+    document.getElementById("app").innerHTML = `
+    <h1>Rediger tema</h1>
+    <form class="admin-only" id="edit-theme">
+    <label for="title">Titel</label>
+    <input type="text" id="title" name="title" required>
+    <label for="description">Beskrivelse</label>
+    <textarea id="description" name="description" required rows="6"></textarea>
+    <label for="playlistUrl">Spotify Playlist link</label>
+    <input type="url" id="playlistUrl" name="playlistUrl">
+    <button type="submit">Gem ændringer</button>
+    <button type="button" id="cancel-edit">Annuller</button>
+</form>
+    `;
+
+    document.getElementById("edit-theme")
+        .addEventListener("submit", (e) => saveEditedTheme(e, theme.id));
+
+    document.getElementById("cancel-edit")
+        .addEventListener("click", loadThemes);
+
+    document.getElementById("title").value = theme.title;
+    document.getElementById("description").value = theme.description;
+    document.getElementById("playlistUrl").value = theme.playlistUrl;
+}
+
+async function saveEditedTheme(e, id) {
+    e.preventDefault();
+
+    const body = {
+        title: document.getElementById("title").value,
+        description: document.getElementById("description").value,
+        playlistUrl: document.getElementById("playlistUrl").value
+    };
+
+    try {
+        await apiPut(`${baseApiUrl}/eventtype/${id}`, body);
+        loadThemes();
+    } catch (error) {
+        alert("Kunne ikke gemme: " + error.message);
     }
 }
