@@ -5,7 +5,7 @@
 
 async function loadNavMenus() {
     try {
-        const themes = await apiGet(`${baseApiUrl}/eventtype/get`);
+        const themes = await apiGet(`${baseApiUrl}/eventtype`);
         const venues = await apiGet(`${baseApiUrl}/venues`);
 
         document.getElementById("theme-menu").innerHTML =

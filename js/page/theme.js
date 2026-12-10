@@ -28,7 +28,7 @@ function renderThemeCard(theme) {
 }
 
 async function loadThemes() {
-    const themes = await apiGet(`${baseApiUrl}/eventtype/get`);
+    const themes = await apiGet(`${baseApiUrl}/eventtype`);
     const cards = themes.map(theme => renderThemeCard(theme)).join("");
 
     /**
@@ -81,7 +81,7 @@ async function loadThemeDetail(id) {
 
     try {
         const [theme, images] = await Promise.all([
-            apiGet(`${baseApiUrl}/eventtype/get/${id}`),
+            apiGet(`${baseApiUrl}/eventtype/${id}`),
             getEventTypeImages(id)
             ]);
         app.innerHTML = `
@@ -97,7 +97,7 @@ async function loadThemeDetail(id) {
 }
 
 async function loadEditTheme(id) {
-    const theme = await apiGet(`${baseApiUrl}/eventtype/get/${id}`);
+    const theme = await apiGet(`${baseApiUrl}/eventtype/${id}`);
     renderEditTheme(theme);
 }
 
