@@ -148,6 +148,14 @@ async function saveEditedTheme(e, id) {
     }
 }
 
+/**
+ * "Slet" can be clicked from the list (#themes#) or the detail page (#theme/3)
+ * Setting location.hash only redraws if the hash CHANGES (hashchange event),
+ * so on #themes we redraw ourselves, otherwise let the router do it
+ * TODO: this could be a helper method in the router.js at some point. let's discuss!
+ * @param id
+ * @returns {Promise<void>}
+ */
 async function deactivateTheme(id) {
     if (!confirm("Er du sikker på, at du vil slette dette tema?")) return;
 
