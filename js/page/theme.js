@@ -69,6 +69,7 @@ async function createTheme(event) {
     const created = await apiPost(`${baseApiUrl}/eventtype`, theme);
 
     if (created) {
+        loadNavMenus();
         loadThemes();
     } else {
         document.getElementById("theme-message").textContent =
@@ -140,6 +141,7 @@ async function saveEditedTheme(e, id) {
 
     try {
         await apiPut(`${baseApiUrl}/eventtype/${id}`, body);
+        loadNavMenus();
         loadThemes();
     } catch (error) {
         alert("Kunne ikke gemme: " + error.message);
@@ -151,6 +153,7 @@ async function deactivateTheme(id) {
 
     try {
         await apiPut(`${baseApiUrl}/eventtype/${id}/deactivate`);
+        loadNavMenus();
         loadThemes();
     } catch (error) {
         alert("Kunne ikke slette: " + error.message);
