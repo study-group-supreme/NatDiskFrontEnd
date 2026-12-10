@@ -186,6 +186,7 @@ async function saveVenueEdit(event) {
 
     try {
         await apiPut(`${baseApiUrl}/venues/${id}`, venue);
+        loadNavMenus();
         loadVenueDetail(id);
     } catch (error) {
         document.getElementById("edit-venue-message").textContent = "Kunne ikke gemme: " + error.message;
