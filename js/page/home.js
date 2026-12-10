@@ -134,7 +134,7 @@ async function createNewsletterReceiver(event) {
     };
 
     try {
-        const created = await apiPost(`${baseApiUrl}/newsletter/post`, receiver);
+        const created = await apiPost(`${baseApiUrl}/newsletter`, receiver);
         if (created === null) {
             alert("Kunne ikke tilmelde. Prøv igen.");
             return;
