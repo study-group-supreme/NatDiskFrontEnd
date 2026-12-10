@@ -49,13 +49,16 @@ async function loadVenues() {
             <input type="text" id="venue-zip" required>
             <label for="venue-description">Beskrivelse</label>
             <textarea id="venue-description" rows="6"></textarea>
-
+            
             <button type="submit">Opret</button>
         </form>
         <p id="venue-message"></p>
-        
         </details>
         
+        <details class="admin-panel admin-only">
+                <summary>Arkiverede venues</summary>
+                <div id="archived-venues"></div>
+        </details>
         <section class="infobox">
             <p>Vi har forskellige venues ...</p>
         </section>
@@ -72,6 +75,7 @@ async function loadVenues() {
 
 
     document.getElementById("venue-form").addEventListener("submit", createVenue);
+    loadArchivedVenues();
 }
 
 async function loadVenueDetail(id) {
@@ -197,5 +201,26 @@ async function archiveVenue(id) {
         loadVenues();
     } catch (error) {
         alert("Kunne ikke arkivere: " + error.message);
+    }
+}
+
+async function loadArchivedVenues() {
+    const archived = await apiGet(`${baseApiUrl}/venues?active=false`);
+
+    document.getElementById("archived-venues").innerHTML = archived.length === 0 ? `<p>Ingen arkiverede venues.</p>`
+        : archived.map(venue => `
+            <p>
+                ${venue.name}
+                <button onclick="restoreVenue(${venue.id})">Genaktiver</button>
+            </p>`).join("");
+}
+
+async function restoreVenue(id) {
+    try {
+        await apiPut(`${baseApiUrl}/venues/${id}/active?active=true`);
+        loadNavMenus();
+        loadVenues();
+    } catch (error) {
+        alert("\"Kunne ikke genaktivere: \" + error.message");
     }
 }
