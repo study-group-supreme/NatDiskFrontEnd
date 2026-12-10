@@ -82,11 +82,7 @@ async function loadVenueDetail(id) {
     const app = document.getElementById("app");
 
     try {
-        const [venue, images] = await Promise.all([
-            apiGet(`${baseApiUrl}/venues/${id}`),
-            getVenueImages(id),
-            apiGet(`${baseApiUrl}/venue/${id}`)
-        ]);
+        const [venue, images, events] = await Promise.all([apiGet(`${baseApiUrl}/venues/${id}`), getVenueImages(id), apiGet(`${baseApiUrl}/event/venue/${id}`)]);
         const a = venue.address;
         app.innerHTML = `
     <button onclick="location.hash = '#venues'">Tilbage til venues</button>
@@ -126,11 +122,21 @@ function renderVenueEvents(events) {
         <div class="venue-event">
             <h3>${event.title}</h3>
             <p>${new Date(event.startTime).toLocaleString("da-DK", {
-        dateStyle: "long",
-        timeStyle: "short"
+        dateStyle: "long", timeStyle: "short"
     })}</p>
+            ${renderTicketLink(event)}
         </div>
     `).join("");
+}
+
+function renderTicketLink(event) {
+    if (event.soldOut) {
+        return `<p class="sold-out">Udsolgt</p>`
+    }
+    if (!event.ticketLink) {
+        return "";
+    }
+    return `<a href="${event.ticketLink}" target="_blank" rel="noopener noreferrer" class="ticket-link">Køb billet</a>`;
 }
 
 
@@ -239,8 +245,7 @@ async function archiveVenue(id) {
 async function loadArchivedVenues() {
     const archived = await apiGet(`${baseApiUrl}/venues?active=false`);
 
-    document.getElementById("archived-venues").innerHTML = archived.length === 0 ? `<p>Ingen arkiverede venues.</p>`
-        : archived.map(venue => `
+    document.getElementById("archived-venues").innerHTML = archived.length === 0 ? `<p>Ingen arkiverede venues.</p>` : archived.map(venue => `
             <p>
                 ${venue.name}
                 <button onclick="restoreVenue(${venue.id})">Genaktiver</button>
