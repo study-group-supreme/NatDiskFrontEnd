@@ -124,8 +124,8 @@ async function createVenue(event) {
     const message = document.getElementById("venue-message");
 
     if (created) {
-        message.textContent = `Venue "${created.name}" er oprettet (id ${created.id})`;
-        event.target.reset();
+        loadNavMenus();
+        loadVenues();
     } else {
         message.textContent = "Kunne ikke oprette venue. Tjek felterne."
     }
