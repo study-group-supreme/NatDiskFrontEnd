@@ -51,7 +51,7 @@ async function saveEvent(event) {
 }
 
 async function displayEvents() {
-    const events = await apiGet(`${baseApiUrl}/event/get`);
+    const events = await apiGet(`${baseApiUrl}/event`);
 
     document.getElementById("all-events").innerHTML = events
         .map(event => `
@@ -90,7 +90,7 @@ async function loadEvents() {
 
 async function loadEditEvent(id) {
 
-    const event = await apiGet(`${baseApiUrl}/event/get/${id}`);
+    const event = await apiGet(`${baseApiUrl}/event/${id}`);
     const types = await apiGet(`${baseApiUrl}/eventtype/get`);
     const venues = await apiGet(`${baseApiUrl}/venues`);
 
