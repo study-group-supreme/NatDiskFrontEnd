@@ -21,8 +21,8 @@ function renderThemeCard(theme) {
     <section class="theme-card">
         <h2 class="venue-link" onclick="location.hash = '#theme/${theme.id}'">${theme.title}</h2>
         <p>${theme.description}</p>
-        ${renderPlaylist(theme.playlistUrl)}
         <button type="button" class="admin-only" onclick="loadEditTheme(${theme.id})">Rediger</button>
+        <button type="button" class="admin-only" onclick="deactivateTheme(${theme.id})">Slet</button>
     </section>
     `;
 }
@@ -86,6 +86,8 @@ async function loadThemeDetail(id) {
             ]);
         app.innerHTML = `
                 <button onclick="location.hash='#themes'">Tilbage til temaer</button>
+                <button type="button" class="admin-only" onclick="loadEditTheme(${theme.id})">Rediger</button>
+                <button type="button" class="admin-only" onclick="deactivateTheme(${theme.id})">Slet</button>
                 <h1>${theme.title}</h1>
                 <section><p>${theme.description}</p></section>
                 ${renderPlaylist(theme.playlistUrl)}
@@ -141,5 +143,16 @@ async function saveEditedTheme(e, id) {
         loadThemes();
     } catch (error) {
         alert("Kunne ikke gemme: " + error.message);
+    }
+}
+
+async function deactivateTheme(id) {
+    if (!confirm("Er du sikker på, at du vil slette dette tema?")) return;
+
+    try {
+        await apiPut(`${baseApiUrl}/eventtype/${id}/deactivate`);
+        loadThemes();
+    } catch (error) {
+        alert("Kunne ikke slette: " + error.message);
     }
 }
