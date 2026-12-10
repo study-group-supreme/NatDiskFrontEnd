@@ -49,13 +49,16 @@ async function loadVenues() {
             <input type="text" id="venue-zip" required>
             <label for="venue-description">Beskrivelse</label>
             <textarea id="venue-description" rows="6"></textarea>
-
+            
             <button type="submit">Opret</button>
         </form>
         <p id="venue-message"></p>
-        
         </details>
         
+        <details class="admin-panel admin-only">
+                <summary>Arkiverede venues</summary>
+                <div id="archived-venues"></div>
+        </details>
         <section class="infobox">
             <p>Vi har forskellige venues ...</p>
         </section>
@@ -72,6 +75,7 @@ async function loadVenues() {
 
 
     document.getElementById("venue-form").addEventListener("submit", createVenue);
+    loadArchivedVenues();
 }
 
 async function loadVenueDetail(id) {
@@ -79,7 +83,7 @@ async function loadVenueDetail(id) {
 
     try {
         const [venue, images] = await Promise.all([
-            apiGet(`${baseApiUrl}/venues/details/${id}`),
+            apiGet(`${baseApiUrl}/venues/${id}`),
             getVenueImages(id)
         ]);
         const a = venue.address;
@@ -91,6 +95,7 @@ async function loadVenueDetail(id) {
             <section><p>${venue.description || "Ingen beskrivelse endnu."}</p></section>
             ${venue.venueUrl ? `<a href="${venue.venueUrl}" target="_blank">Besøg hjemmeside</a>` : ""}
             <button class="admin-only" onclick="startEditVenue(${venue.id})">Rediger venue</button> 
+            <button class="admin-only" onclick="archiveVenue(${venue.id})">Arkiver venue</button>
             ${renderGallery(images, { venueId: id})}
         `;
     } catch (error) {
@@ -119,15 +124,15 @@ async function createVenue(event) {
     const message = document.getElementById("venue-message");
 
     if (created) {
-        message.textContent = `Venue "${created.name}" er oprettet (id ${created.id})`;
-        event.target.reset();
+        loadNavMenus();
+        loadVenues();
     } else {
         message.textContent = "Kunne ikke oprette venue. Tjek felterne."
     }
 }
 
 async function startEditVenue(id) {
-    const venue = await apiGet(`${baseApiUrl}/venues/details/${id}`);
+    const venue = await apiGet(`${baseApiUrl}/venues/${id}`);
     const a = venue.address;
 
     document.getElementById("app").innerHTML = `
@@ -181,8 +186,42 @@ async function saveVenueEdit(event) {
 
     try {
         await apiPut(`${baseApiUrl}/venues/${id}`, venue);
+        loadNavMenus();
         loadVenueDetail(id);
     } catch (error) {
         document.getElementById("edit-venue-message").textContent = "Kunne ikke gemme: " + error.message;
+    }
+}
+
+async function archiveVenue(id) {
+    if (!confirm("Er du sikker på, at du vil arkivere denne venue?")) return;
+
+    try {
+        await apiPut(`${baseApiUrl}/venues/${id}/active?active=false`);
+        loadNavMenus();   // the dropdown should lose it too
+        loadVenues();
+    } catch (error) {
+        alert("Kunne ikke arkivere: " + error.message);
+    }
+}
+
+async function loadArchivedVenues() {
+    const archived = await apiGet(`${baseApiUrl}/venues?active=false`);
+
+    document.getElementById("archived-venues").innerHTML = archived.length === 0 ? `<p>Ingen arkiverede venues.</p>`
+        : archived.map(venue => `
+            <p>
+                ${venue.name}
+                <button onclick="restoreVenue(${venue.id})">Genaktiver</button>
+            </p>`).join("");
+}
+
+async function restoreVenue(id) {
+    try {
+        await apiPut(`${baseApiUrl}/venues/${id}/active?active=true`);
+        loadNavMenus();
+        loadVenues();
+    } catch (error) {
+        alert("Kunne ikke genaktivere: " + error.message);
     }
 }
