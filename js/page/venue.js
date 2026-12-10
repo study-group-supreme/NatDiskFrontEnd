@@ -79,7 +79,7 @@ async function loadVenueDetail(id) {
 
     try {
         const [venue, images] = await Promise.all([
-            apiGet(`${baseApiUrl}/venues/details/${id}`),
+            apiGet(`${baseApiUrl}/venues/${id}`),
             getVenueImages(id)
         ]);
         const a = venue.address;
@@ -127,7 +127,7 @@ async function createVenue(event) {
 }
 
 async function startEditVenue(id) {
-    const venue = await apiGet(`${baseApiUrl}/venues/details/${id}`);
+    const venue = await apiGet(`${baseApiUrl}/venues/${id}`);
     const a = venue.address;
 
     document.getElementById("app").innerHTML = `

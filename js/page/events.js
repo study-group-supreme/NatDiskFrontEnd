@@ -77,7 +77,7 @@ async function loadEvents() {
 
     //Henter typer og venues
     const types = await apiGet(`${baseApiUrl}/eventtype/get`);
-    const venues = await apiGet(`${baseApiUrl}/venues/true`);
+    const venues = await apiGet(`${baseApiUrl}/venues`);
 
     //Putter dem ind i dropdown
     document.getElementById("eventType").innerHTML = eventTypeOptions(types);
@@ -92,7 +92,7 @@ async function loadEditEvent(id) {
 
     const event = await apiGet(`${baseApiUrl}/event/get/${id}`);
     const types = await apiGet(`${baseApiUrl}/eventtype/get`);
-    const venues = await apiGet(`${baseApiUrl}/venues/true`);
+    const venues = await apiGet(`${baseApiUrl}/venues`);
 
     renderEditEvent(event, types, venues);
 
