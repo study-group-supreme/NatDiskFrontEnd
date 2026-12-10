@@ -91,6 +91,7 @@ async function loadVenueDetail(id) {
             <section><p>${venue.description || "Ingen beskrivelse endnu."}</p></section>
             ${venue.venueUrl ? `<a href="${venue.venueUrl}" target="_blank">Besøg hjemmeside</a>` : ""}
             <button class="admin-only" onclick="startEditVenue(${venue.id})">Rediger venue</button> 
+            <button class="admin-only" onclick="archiveVenue(${venue.id})">Arkiver venue</button>
             ${renderGallery(images, { venueId: id})}
         `;
     } catch (error) {
@@ -184,5 +185,17 @@ async function saveVenueEdit(event) {
         loadVenueDetail(id);
     } catch (error) {
         document.getElementById("edit-venue-message").textContent = "Kunne ikke gemme: " + error.message;
+    }
+}
+
+async function archiveVenue(id) {
+    if (!confirm("Er du sikker på, at du vil arkivere denne venue?")) return;
+
+    try {
+        await apiPut(`${baseApiUrl}/venues/${id}/active?active=false`);
+        loadNavMenus();   // the dropdown should lose it too
+        loadVenues();
+    } catch (error) {
+        alert("Kunne ikke arkivere: " + error.message);
     }
 }
