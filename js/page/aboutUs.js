@@ -1,13 +1,13 @@
 async function loadAbout() {
     const [blocks, images] = await Promise.all([
-        apiGet(baseApiUrl + `/textblock/get?pageId=${PAGE_IDS.about}`),
+        apiGet(baseApiUrl + `/textblock?pageId=${PAGE_IDS.about}`),
         getPageImages(PAGE_IDS.about)
     ]);
     renderAbout(blocks, images);
 }
 
 async function loadAboutEdit() {
-    const blocks = await apiGet(baseApiUrl + `/textblock/get?pageId=${PAGE_IDS.about}`);
+    const blocks = await apiGet(baseApiUrl + `/textblock?pageId=${PAGE_IDS.about}`);
     renderAboutEdit(blocks);
 }
 
@@ -47,7 +47,7 @@ async function saveAboutBlock(id) {
     const text = document.getElementById(`about-text-${id}`).value;
 
     try {
-        await apiPut(`${baseApiUrl}/textblock/put/${id}`, { title, text});
+        await apiPut(`${baseApiUrl}/textblock/${id}`, { title, text});
         alert("Gemt!");
         loadAbout();
     } catch (error) {
