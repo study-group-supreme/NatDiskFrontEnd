@@ -158,6 +158,31 @@ body:not(.logged-in) .admin-only {
     cursor: pointer;
     color: orange;
 }
+
+/* Venue detail page, should make the grid layout like we wanted in the wireframe*/
+.venue-detail {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-areas:
+        "info    info"
+        "gallery events";
+    gap: 24px;
+    max-width: 1200px;
+    margin: 24px auto;
+}
+
+.venue-info    { grid-area: info; text-align: center; }
+.venue-gallery { grid-area: gallery; }
+.venue-events  { grid-area: events; }
+
+.venue-info,
+.venue-gallery,
+.venue-events {
+    border: 1px solid #353535;
+    border-radius: 6px;
+    padding: 24px;
+}
+
 .theme-link {
     cursor: pointer;
     color: orange;
@@ -327,4 +352,14 @@ body:not(.logged-in) .admin-only {
 .dropdown-menu .menu-overview {
     font-weight: 600;
     border-bottom: 1px solid #555;
+}
+
+@media (max-width: 768px) {
+    .venue-detail {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "info"
+            "gallery"
+            "events";
+    }
 }
