@@ -222,6 +222,6 @@ async function restoreVenue(id) {
         loadNavMenus();
         loadVenues();
     } catch (error) {
-        alert("\"Kunne ikke genaktivere: \" + error.message");
+        alert("Kunne ikke genaktivere: " + error.message);
     }
 }
