@@ -28,7 +28,7 @@ function renderThemeCard(theme) {
 }
 
 async function loadThemes() {
-    const themes = await apiGet(`${baseApiUrl}/eventtype/get`);
+    const themes = await apiGet(`${baseApiUrl}/eventtype`);
     const cards = themes.map(theme => renderThemeCard(theme)).join("");
 
     /**
@@ -69,6 +69,7 @@ async function createTheme(event) {
     const created = await apiPost(`${baseApiUrl}/eventtype`, theme);
 
     if (created) {
+        loadNavMenus();
         loadThemes();
     } else {
         document.getElementById("theme-message").textContent =
@@ -81,7 +82,7 @@ async function loadThemeDetail(id) {
 
     try {
         const [theme, images] = await Promise.all([
-            apiGet(`${baseApiUrl}/eventtype/get/${id}`),
+            apiGet(`${baseApiUrl}/eventtype/${id}`),
             getEventTypeImages(id)
             ]);
         app.innerHTML = `
@@ -99,7 +100,7 @@ async function loadThemeDetail(id) {
 }
 
 async function loadEditTheme(id) {
-    const theme = await apiGet(`${baseApiUrl}/eventtype/get/${id}`);
+    const theme = await apiGet(`${baseApiUrl}/eventtype/${id}`);
     renderEditTheme(theme);
 }
 
@@ -140,18 +141,30 @@ async function saveEditedTheme(e, id) {
 
     try {
         await apiPut(`${baseApiUrl}/eventtype/${id}`, body);
+        loadNavMenus();
         loadThemes();
     } catch (error) {
         alert("Kunne ikke gemme: " + error.message);
     }
 }
 
+/**
+ * "Slet" can be clicked from the list (#themes#) or the detail page (#theme/3)
+ * Setting location.hash only redraws if the hash CHANGES (hashchange event),
+ * so on #themes we redraw ourselves, otherwise let the router do it
+ * TODO: this could be a helper method in the router.js at some point. let's discuss!
+ * @param id
+ * @returns {Promise<void>}
+ */
 async function deactivateTheme(id) {
     if (!confirm("Er du sikker på, at du vil slette dette tema?")) return;
 
     try {
         await apiPut(`${baseApiUrl}/eventtype/${id}/deactivate`);
-        loadThemes();
+        loadNavMenus();
+        // TODO: this could be a helper method in the router.js at some point. let's discuss!
+        if (location.hash === "#themes") loadThemes();   // already on the list: just redraw
+        else location.hash = "#themes";                  // on #theme/3: the router draws the list
     } catch (error) {
         alert("Kunne ikke slette: " + error.message);
     }

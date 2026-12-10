@@ -47,7 +47,7 @@ async function saveFaqBlock(id) {
     const title = document.getElementById(`faq-title-${id}`).value;
     const text = document.getElementById(`faq-text-${id}`).value;
     try {
-        await apiPut(`${baseApiUrl}/textblock/put/${id}`, {title, text});
+        await apiPut(`${baseApiUrl}/textblock/${id}`, {title, text});
         location.reload();
     } catch (error) {
         alert("Kunne ikke gemme: " + error.message);
@@ -58,7 +58,7 @@ async function saveFaqBlock(id) {
 async function removeTextBlock(id) {
     if (!confirm("Slet denne block?")) return;
     try {
-        const result = await apiDelete(`${baseApiUrl}/textblock/delete/${id}`);
+        const result = await apiDelete(`${baseApiUrl}/textblock/${id}`);
         if (result && result.error) {
             alert("Kunne ikke slette " + result.error);
             return;
@@ -88,7 +88,7 @@ async function saveNewFaq() {
         return;
     }
 
-    const result = await apiPost(`${baseApiUrl}/textblock/post`, {
+    const result = await apiPost(`${baseApiUrl}/textblock`, {
         title, text,
         page: {id: PAGE_IDS.faq}
     });
@@ -102,6 +102,6 @@ async function saveNewFaq() {
 
 //Viser faq siden
 async function loadFaq() {
-    const blocks = await apiGet(`${baseApiUrl}/textblock/get?pageId=${PAGE_IDS.faq}`);
+    const blocks = await apiGet(`${baseApiUrl}/textblock?pageId=${PAGE_IDS.faq}`);
     renderFAQ(blocks);
 }

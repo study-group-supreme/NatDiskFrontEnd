@@ -24,7 +24,7 @@ function startEdit(id) {
 //Gemmer redigering
 async function saveBlock(id) {
     const text = document.getElementById(`text-${id}`).value;
-    await apiPut(`${baseApiUrl}/textblock/put/${id}`, {text});
+    await apiPut(`${baseApiUrl}/textblock/${id}`, {text});
     loadHome();
 }
 
@@ -95,7 +95,7 @@ async function saveNewHome() {
         return;
     }
 
-    const result = await apiPost(`${baseApiUrl}/textblock/post`, {
+    const result = await apiPost(`${baseApiUrl}/textblock`, {
         text,
         page: {id: 2}
     });
@@ -110,7 +110,7 @@ async function saveNewHome() {
 async function removeTextBlock(id) {
     if (!confirm("Slet denne block?")) return;
     try {
-        const result = await apiDelete(`${baseApiUrl}/textblock/delete/${id}`);
+        const result = await apiDelete(`${baseApiUrl}/textblock/${id}`);
         if (result && result.error) {
             alert("Kunne ikke slette " + result.error);
             return;
@@ -134,7 +134,7 @@ async function createNewsletterReceiver(event) {
     };
 
     try {
-        const created = await apiPost(`${baseApiUrl}/newsletter/post`, receiver);
+        const created = await apiPost(`${baseApiUrl}/newsletter`, receiver);
         if (created === null) {
             alert("Kunne ikke tilmelde. Prøv igen.");
             return;
@@ -154,6 +154,6 @@ function scrollToNewsletter() {
 
 //Henter alle textblocke med pageId 2
 async function loadHome() {
-    const blocks = await apiGet(`${baseApiUrl}/textblock/get?pageId=${PAGE_IDS.home}`);
+    const blocks = await apiGet(`${baseApiUrl}/textblock?pageId=${PAGE_IDS.home}`);
     renderHome(blocks);
 }
