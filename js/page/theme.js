@@ -154,7 +154,9 @@ async function deactivateTheme(id) {
     try {
         await apiPut(`${baseApiUrl}/eventtype/${id}/deactivate`);
         loadNavMenus();
-        loadThemes();
+        // TODO: this could be a helper method in the router.js at some point. let's discuss!
+        if (location.hash === "#themes") loadThemes();   // already on the list: just redraw
+        else location.hash = "#themes";                  // on #theme/3: the router draws the list
     } catch (error) {
         alert("Kunne ikke slette: " + error.message);
     }
