@@ -285,6 +285,58 @@ body:not(.logged-in) .admin-only {
     paint-order: stroke fill;
 }
 
+/* ===== About page ===== */
+
+/* Two columns: text left, images + video right */
+.about-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    align-items: start;          /* columns don't stretch to the same height */
+}
+
+/* The text "box" from the wireframe */
+.about-text {
+    border: 1px solid #555;
+    border-radius: 8px;
+    padding: 24px 32px;
+}
+
+/* Gallery as 2x2 squares, only on the About page */
+.about-media .gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 0 0 24px;
+}
+
+.about-media .gallery img {
+    width: 100%;
+    aspect-ratio: 1 / 1;         /* square */
+    object-fit: cover;           /* crop instead of squeeze */
+}
+
+/* 16:9 video box that scales with the column */
+.about-video {
+    aspect-ratio: 16 / 9;
+}
+
+.about-video iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 8px;
+}
+
+/* Small screens: one column */
+@media (max-width: 800px) {
+    .about-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
 
 /* Navbar dropdowns (Temaer, Venues) */
 .nav-dropdown {
