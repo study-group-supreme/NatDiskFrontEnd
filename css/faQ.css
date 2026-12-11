@@ -6,7 +6,7 @@ details {
 }
 
 details[open] {
-    background: gray;
+    background: #1e2329;
 }
 
 summary {
