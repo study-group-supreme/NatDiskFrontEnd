@@ -11,6 +11,14 @@ function navigate(page, id) {
     else loadHome();
 }
 
+function goTo(hash){
+    if (location.hash === hash) {
+        router();
+    } else {
+        location.hash = hash;
+    }
+}
+
 function router() {
     const [page, id] = location.hash.replace("#", "").split("/");
     navigate(page || "home", id);
