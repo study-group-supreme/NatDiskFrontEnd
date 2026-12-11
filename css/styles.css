@@ -188,6 +188,25 @@ body:not(.logged-in) .admin-only {
     color: orange;
 }
 
+.ticket-link {
+    display: inline-block;
+    background-color: black;
+    color: white;
+    border: 2px solid orange;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.ticket-link:hover {
+    background-color: orange;
+    color: black;
+}
+
 [hidden] { display: none !important; }
 
 .nav-button{
