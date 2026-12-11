@@ -7,6 +7,7 @@ function navigate(page, id) {
     else if (page === "themes") loadThemes();
     else if (page === "theme") loadThemeDetail(Number(id));
     else if(page === "podcast") loadPodcast();
+    else if (page === "newsletter") loadHome().then(scrollToNewsletter);
     else if (page === "admin-login") renderLoginPage();
     else loadHome();
 }
