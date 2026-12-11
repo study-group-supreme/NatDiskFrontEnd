@@ -33,11 +33,15 @@ function showAddImageForm(link) {
     const container = document.getElementById("add-image-form");
 
     container.innerHTML = `
+    <div class="admin-form">
         <input type="text" id="new-image-title" placeholder="Titel">
         <input type="url" id="new-image-url" placeholder="Link til billede">
-        <button type="button" id="save-image">Gem</button>
-        <button type="button" id="cancel-image">Annuller</button>
-    `;
+        <div class="admin-form-buttons">
+            <button type="button" id="save-image">Gem</button>
+            <button type="button" id="cancel-image">Annuller</button>
+        </div>
+    </div>
+`;
 
     document.getElementById("save-image")
         .addEventListener("click", () => saveNewImage(link));
