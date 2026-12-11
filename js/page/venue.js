@@ -18,9 +18,12 @@ function renderVenueRow(venue) {
     const a = venue.address;
     return `
         <tr>
-            <td class="venue-link" onclick="location.hash = '#venue/${venue.id}'">${venue.name}</td>
+            <td class="overview-link" onclick="location.hash = '#venue/${venue.id}'">${venue.name}</td>
             <td>${sizeLabel(venue.capacity)}</td>
             <td>${a.streetName} ${a.streetNumber}, ${a.city.zip} ${a.city.name}</td>
+            <td class="admin-only">
+                <button type="button" onclick="startEditVenue(${venue.id})">Rediger</button>
+            </td>
         </tr>`;
 }
 
@@ -29,6 +32,7 @@ async function loadVenues() {
     const rows = venues.map(venue => renderVenueRow(venue)).join("");
 
     document.getElementById("app").innerHTML = `
+        <div class="overview">
         <h1 class="title-rim">Venues</h1>
         
         <details class="admin-panel admin-only">
@@ -59,18 +63,22 @@ async function loadVenues() {
                 <summary>Arkiverede venues</summary>
                 <div id="archived-venues"></div>
         </details>
-        <section class="infobox">
-            <p>Vi har forskellige venues ...</p>
+        <section class="overview-infobox">
+            <p>Vi har forskellige venues så forskellige festernes størrelse kan variere.
+            Vores store venues har plads til op til 1000 deltagere, vores små venues har plads til under 400 og så er der det midt imellem.
+            </p>
         </section>
         
-        <table class="venue-table">
+        <table class="overview-table">
             <tr>
                 <th>Venue</th>
                 <th>Størrelse</th>
                 <th>Adresse</th>
+                <th class="admin-only"></th>
             </tr>
             ${rows}
         </table>
+        </div>
     `;
 
 
@@ -129,7 +137,15 @@ function renderVenueEvents(events) {
     `).join("");
 }
 
-
+function renderTicketLink(event) {
+    if (event.soldOut) {
+        return `<p class="sold-out">Udsolgt</p>`
+    }
+    if (!event.ticketLink) {
+        return "";
+    }
+    return `<a href="${event.ticketLink}" target="_blank" rel="noopener noreferrer" class="ticket-link">Køb billet</a>`;
+}
 
 
 async function createVenue(event) {
@@ -183,8 +199,7 @@ async function startEditVenue(id) {
             <textarea id="edit-venue-description" rows="6"></textarea>
             
             <button type="submit">Gem</button>
-            <button type="button" onclick="loadVenueDetail(${venue.id})">Annuller</button>
-        </form>
+            <button type="button" onclick="goTo('#venue/${venue.id}')">Annuller</button>        </form>
         <p id="edit-venue-message"></p>`;
 
     document.getElementById("edit-venue-name").value = venue.name;
@@ -216,7 +231,7 @@ async function saveVenueEdit(event) {
     try {
         await apiPut(`${baseApiUrl}/venues/${id}`, venue);
         loadNavMenus();
-        loadVenueDetail(id);
+        goTo(`#venue/` + id);
     } catch (error) {
         document.getElementById("edit-venue-message").textContent = "Kunne ikke gemme: " + error.message;
     }

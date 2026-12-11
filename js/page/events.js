@@ -1,29 +1,48 @@
 function renderEvents() {
     document.getElementById("app").innerHTML = `
-<details class="admin-panel admin-only">
-<summary>Opret et event</summary>
-    <form class="admin-only" id="create-event">
-    <label for="title">Title</label>
-    <input type="text" id="title" name="title" required>
-    <label for="description">Beskrivelse</label>
-    <input type="text" id="description" name="description" required>
-    <label for="startTime">Start tidspunkt</label>
-    <input type="datetime-local" id="startTime" name="startTime" required>
-    <label for="venue">Vælg en venue</label>
-    <select id="venue" name="venue"></select>
-    <label for="eventType">Vælg et tema</label>
-    <select id="eventType" name="eventType"></select>
-    <label for="ticketLink">Link til billet</label>
-    <input type="url" id="ticketLink" name="ticketLink">
-    
-   <button type="submit">Opret</button>
-   </form>
-   </details>
-   <h1 class="title-rim">Alle events</h1>
-   <div id="all-events"></div>
-`
+    <div class="overview">
+        <h1 class="title-rim">Billetter og events</h1>
+
+        <details class="admin-panel admin-only">
+            <summary>Opret et event</summary>
+            <form id="create-event">
+                <label for="title">Title</label>
+                <input type="text" id="title" name="title" required>
+                <label for="description">Beskrivelse</label>
+                <input type="text" id="description" name="description" required>
+                <label for="startTime">Start tidspunkt</label>
+                <input type="datetime-local" id="startTime" name="startTime" required>
+                <label for="venue">Vælg en venue</label>
+                <select id="venue" name="venue"></select>
+                <label for="eventType">Vælg et tema</label>
+                <select id="eventType" name="eventType"></select>
+                <label for="ticketLink">Link til billet</label>
+                <input type="url" id="ticketLink" name="ticketLink">
+                <button type="submit">Opret</button>
+            </form>
+        </details>
+
+        <section class="overview-infobox">
+            <p>Her finder du alle kommende events ...</p>
+        </section>
+
+        <table class="overview-table">
+            <thead>
+                <tr>
+                    <th>Event</th>
+                    <th>Dato</th>
+                    <th>Venue</th>
+                    <th>Tema</th>
+                    <th>Billetter</th>
+                    <th class="admin-only"></th>
+                </tr>
+            </thead>
+            <tbody id="all-events"></tbody>
+        </table>
+    </div>
+    `;
     document.getElementById("create-event")
-        .addEventListener("submit", saveEvent)
+        .addEventListener("submit", saveEvent);
 }
 
 async function saveEvent(event) {
@@ -55,18 +74,22 @@ async function displayEvents() {
 
     document.getElementById("all-events").innerHTML = events
         .map(event => `
-            <div>
-                <h1>${event.title}</h1>
-                <h3>${event.description}</h3>
-                <p>Starttidspunkt</p>
-                <p>${event.startTime}</p>
-                ${renderTicketLink(event)}
-               <p>Venue: ${event.venue ?
-            `<span class="venue-link" onclick="location.hash='#venue/${event.venue.id}'">${event.venue.name}</span>`
-            : "Ingen venue"}</p>
-            <p>Tema: ${event.eventType ? `<span class="theme-link" onclick="location.hash='#theme/${event.eventType.id}'">${event.eventType.title}</span>` : "Intet tema"}</p>
-                <button type="button" class=" admin-only" onclick="loadEditEvent(${event.id})">Rediger</button>
-            </div>
+            <tr>
+                <td>${event.title}</td>
+                <td>${new Date(event.startTime).toLocaleString("da-DK", {
+            dateStyle: "long", timeStyle: "short"
+        })}</td>
+                <td>${event.venue
+            ? `<span class="overview-link" onclick="location.hash = '#venue/${event.venue.id}'">${event.venue.name}</span>`
+            : "Ingen venue"}</td>
+                <td>${event.eventType
+            ? `<span class="overview-link" onclick="location.hash = '#theme/${event.eventType.id}'">${event.eventType.title}</span>`
+            : "Intet tema"}</td>
+                <td>${renderTicketLink(event)}</td>
+                <td class="admin-only">
+                    <button type="button" onclick="loadEditEvent(${event.id})">Rediger</button>
+                </td>
+            </tr>
         `)
         .join("");
 }
