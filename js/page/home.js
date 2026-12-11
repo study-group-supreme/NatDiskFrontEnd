@@ -14,9 +14,13 @@ function startEdit(id) {
     const text = section.querySelector("p").textContent;
 
     section.innerHTML = `
-        <textarea id="text-${id}" rows="8" cols="80"></textarea>
-        <button onclick="saveBlock(${id})">Gem</button>
-        <button onclick="loadHome()">Annuller</button>`;
+    <div class="admin-form">
+        <textarea id="text-${id}" rows="8"></textarea>
+        <div class="admin-form-buttons">
+            <button type="button" onclick="saveBlock(${id})">Gem</button>
+            <button type="button" onclick="loadHome()">Annuller</button>
+        </div>
+    </div>`;
 
     document.getElementById(`text-${id}`).value = text;
 }
@@ -81,9 +85,13 @@ function renderHome(blocks) {
 //Viser tilføj-formular
 function startAddHome() {
     document.getElementById("home-add").innerHTML = `
-        <textarea id="home-new-text" rows="8" cols="80" placeholder="Ny tekst"></textarea>
-        <button onclick="saveNewHome()">Gem</button>
-        <button onclick="loadHome()">Annuller</button>`;
+    <div class="admin-form">
+        <textarea id="home-new-text" rows="8" placeholder="Ny tekst"></textarea>
+        <div class="admin-form-buttons">
+            <button type="button" onclick="saveNewHome()">Gem</button>
+            <button type="button" onclick="loadHome()">Annuller</button>
+        </div>
+    </div>`;
 }
 
 //Gemmer ny tekstblok på forsiden
