@@ -45,6 +45,7 @@ body {
     background-color: #12161a;
     color: #e6e6e6;
     font-family: "Josefin Sans", Arial, sans-serif;
+    margin: 0;
 }
 
 button, input, textarea, select {
@@ -468,12 +469,55 @@ body:not(.logged-in) .admin-only {
     }
 }
 
-/**
-TODO: cleanup the homepageHead rule
- */
 /* Orange heading with black rim (homepage, FAQ, Om os, ...) */
 .title-rim {
     color: orange;
     -webkit-text-stroke: 8px black;   /* the black rim */
     paint-order: stroke fill;         /* draw the rim first, then orange on top */
+}
+
+/* Header and footer: dark, semi-transparent band */
+nav,
+footer {
+    background-color: rgba(0, 0, 0, 0.6);   /* black at 60%: content/video shimmers through */
+    backdrop-filter: blur(6px);              /* blur what's behind, makes the text easier to read */
+}
+
+/**
+give navbar some air
+ */
+nav {
+    padding: 16px 24px;
+    border-bottom: 1px solid #353535;    /* same line as the footer already has on top */
+}
+
+/**
+because body has margin=0 the content will sit right at the edge, this gives it some air
+ */
+#app {
+    padding: 0 24px;
+}
+
+/**
+make navbar scroll down with us
+ */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;    /* above page content AND the dropdowns' z-index 10 sits inside the nav */
+}
+
+/**
+homepage text
+ */
+.textblockHome {
+    margin-top: 300px;
+    display: block;
+    max-width: 800px;                          /* shorter lines are easier to read */
+    margin-left: auto;
+    margin-right: auto;                        /* centred */
+    padding: 24px 32px;
+    border-radius: 10px;
+    background-color: rgba(0, 0, 0, 0.6);      /* same band as nav/footer */
+    backdrop-filter: blur(6px);
 }
