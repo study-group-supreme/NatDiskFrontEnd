@@ -1,4 +1,3 @@
-
 function toEmbedUrl(url) {
     if (url.includes("/embed/")) return url;
     return url.replace("open.spotify.com/", "open.spotify.com/embed/");
@@ -13,46 +12,62 @@ function renderPlaylist(playlistUrl) {
                 allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
                 loading="lazy"></iframe>`;
 }
+
 /**
  * Same pattern as loadVenueRow and loadVenues in venue.js
  */
-function renderThemeCard(theme) {
+function renderThemeRow(theme) {
     return `
-    <section class="theme-card">
-        <h2 class="venue-link" onclick="location.hash = '#theme/${theme.id}'">${theme.title}</h2>
-        <p>${theme.description}</p>
-        <button type="button" class="admin-only" onclick="loadEditTheme(${theme.id})">Rediger</button>
-        <button type="button" class="admin-only" onclick="deactivateTheme(${theme.id})">Slet</button>
-    </section>
+        <tr>
+            <td class="overview-link" onclick="location.hash = '#theme/${theme.id}'">${theme.title}</td>
+            <td>${theme.description}</td>
+            <td class="admin-only">
+                <button type="button" onclick="loadEditTheme(${theme.id})">Rediger</button>
+            </td>
+        </tr>
     `;
 }
 
 async function loadThemes() {
     const themes = await apiGet(`${baseApiUrl}/eventtype`);
-    const cards = themes.map(theme => renderThemeCard(theme)).join("");
-
+    const rows = themes.map(theme => renderThemeRow(theme)).join("");
     /**
      * admin-only hides create form unless logged in, as per css rule
      * details/summary is the fold-out button same as on venues
      */
     document.getElementById("app").innerHTML = `
+        <div class="overview">
         <h1 class="title-rim">Temaer</h1>
 
-        <details class="admin-panel admin-only">
-        <summary>+ Opret tema</summary>
-        <form id="theme-form">
-            <label for="theme-title">Titel</label>
-            <input type="text" id="theme-title" required>
-            <label for="theme-description">Beskrivelse</label>
-            <textarea id="theme-description" rows="6" required></textarea>
-            <label for="theme-playlist">Spotify playliste (link)</label>
-            <input type="url" id="theme-playlist">
-            <button type="submit">Opret</button>
-        </form>
-        <p id="theme-message"></p>
-        </details>
+            <details class="admin-panel admin-only">
+                <summary>+ Opret tema</summary>
+                <form id="theme-form">
+                    <label for="theme-title">Titel</label>
+                    <input type="text" id="theme-title" required>
+                    <label for="theme-description">Beskrivelse</label>
+                    <textarea id="theme-description" rows="6" required></textarea>
+                    <label for="theme-playlist">Spotify playliste (link)</label>
+                    <input type="url" id="theme-playlist">
+                    <button type="submit">Opret</button>
+                </form>
+                <p id="theme-message"></p>
+            </details>
 
-        <div id="theme-list">${cards}</div>`;
+            <section class="overview-infobox">
+                <p>Vores temaer ...</p>
+            </section>
+
+            <table class="overview-table">
+                <thead>
+                    <tr>
+                        <th style="width: 30%">Tema</th>
+                        <th>Beskrivelse</th>
+                        <th class="admin-only" style="width: 20%"></th>
+                    </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+            </table>
+        </div>`;
 
     document.getElementById("theme-form").addEventListener("submit", createTheme);
 }
@@ -84,7 +99,7 @@ async function loadThemeDetail(id) {
         const [theme, images] = await Promise.all([
             apiGet(`${baseApiUrl}/eventtype/${id}`),
             getEventTypeImages(id)
-            ]);
+        ]);
         app.innerHTML = `
                 <button onclick="location.hash='#themes'">Tilbage til temaer</button>
                 <button type="button" class="admin-only" onclick="loadEditTheme(${theme.id})">Rediger</button>
@@ -92,7 +107,7 @@ async function loadThemeDetail(id) {
                 <h1 class="title-rim">${theme.title}</h1>
                 <section><p>${theme.description}</p></section>
                 ${renderPlaylist(theme.playlistUrl)}
-                ${renderGallery(images, { eventTypeId: id})}
+                ${renderGallery(images, {eventTypeId: id})}
             `;
     } catch (error) {
         app.innerHTML = `<p>Kunne ikke finde tema.</p><button onclick="location.hash='#themes'">Tilbage til temaer</button>`;
@@ -123,7 +138,7 @@ function renderEditTheme(theme) {
         .addEventListener("submit", (e) => saveEditedTheme(e, theme.id));
 
     document.getElementById("cancel-edit")
-        .addEventListener("click", loadThemes);
+        .addEventListener("click", () => goTo('#theme/' + theme.id));
 
     document.getElementById("title").value = theme.title;
     document.getElementById("description").value = theme.description;
@@ -142,7 +157,7 @@ async function saveEditedTheme(e, id) {
     try {
         await apiPut(`${baseApiUrl}/eventtype/${id}`, body);
         loadNavMenus();
-        loadThemes();
+        goTo('#theme/' + id);
     } catch (error) {
         alert("Kunne ikke gemme: " + error.message);
     }
@@ -152,7 +167,6 @@ async function saveEditedTheme(e, id) {
  * "Slet" can be clicked from the list (#themes#) or the detail page (#theme/3)
  * Setting location.hash only redraws if the hash CHANGES (hashchange event),
  * so on #themes we redraw ourselves, otherwise let the router do it
- * TODO: this could be a helper method in the router.js at some point. let's discuss!
  * @param id
  * @returns {Promise<void>}
  */
@@ -161,10 +175,8 @@ async function deactivateTheme(id) {
 
     try {
         await apiPut(`${baseApiUrl}/eventtype/${id}/deactivate`);
-        loadNavMenus();
-        // TODO: this could be a helper method in the router.js at some point. let's discuss!
-        if (location.hash === "#themes") loadThemes();   // already on the list: just redraw
-        else location.hash = "#themes";                  // on #theme/3: the router draws the list
+        loadNavMenus();                 // on #theme/3: the router draws the list
+        goTo("#themes")
     } catch (error) {
         alert("Kunne ikke slette: " + error.message);
     }
