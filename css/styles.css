@@ -23,9 +23,6 @@
     src: url('../fonts/josefin-sans-v34-latin-700.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
 }
 
-body{
-    background-color: black;
-}
 h1{
     color: white;
 }
@@ -45,12 +42,29 @@ section p {
 }
 
 body {
-    color: white;
-}
-body {
     background-color: #12161a;
     color: #e6e6e6;
     font-family: "Josefin Sans", Arial, sans-serif;
+}
+
+button, input, textarea, select {
+    font-family: inherit;
+}
+
+button {
+    font-size: 1rem;
+    padding: 8px 16px;
+    background-color: #353535;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+button:hover {
+    background-color: orange;
+    color: black;
 }
 
 .newsletter h2{
@@ -136,10 +150,6 @@ footer a {
 
 footer a:hover {
     text-decoration: underline;
-}
-
-button:hover{
-    background: white;
 }
 
 body:not(.logged-in) .admin-only {
