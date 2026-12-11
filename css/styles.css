@@ -251,6 +251,18 @@ body:not(.logged-in) .admin-only {
     font: inherit;
     cursor: pointer;
 }
+nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.nav-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+}
+
 nav a,
 nav .nav-button {
     color: white;
