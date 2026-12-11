@@ -14,7 +14,7 @@ function renderFAQ(blocks) {
 
     //Tegner siden
     document.getElementById("app").innerHTML = `
-    <h1>FAQ</h1>
+    <h1 class="title-rim">FAQ</h1>
     <details class="admin-only admin-panel">
         <summary>+ Tilføj spørgsmål</summary>
         <input type="text" id="new-title" placeholder="Nyt spørgsmål" size="60">

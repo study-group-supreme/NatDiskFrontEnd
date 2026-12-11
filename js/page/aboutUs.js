@@ -11,7 +11,7 @@ function renderAbout(blocks, images) {
     `).join("");
 
     document.getElementById("app").innerHTML = `
-    <h1>Om os</h1>
+    <h1 class="title-rim">Om os</h1>
     <div class="about-layout">
         <div class="about-text">
             ${items}
