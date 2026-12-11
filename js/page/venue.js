@@ -29,7 +29,7 @@ async function loadVenues() {
     const rows = venues.map(venue => renderVenueRow(venue)).join("");
 
     document.getElementById("app").innerHTML = `
-        <h1>Venues</h1>
+        <h1 class="title-rim">Venues</h1>
         
         <details class="admin-panel admin-only">
             <summary>+ Opret venue</summary>
@@ -89,7 +89,7 @@ async function loadVenueDetail(id) {
 
     <div class="venue-detail">
         <section class="venue-info">
-            <h1>${venue.name}</h1>
+            <h1 class="title-rim">${venue.name}</h1>
             <p>${sizeLabel(venue.capacity)} venue, plads til ${venue.capacity}</p>
             <p>${a.streetName} ${a.streetNumber}, ${a.city.zip} ${a.city.name}</p>
             <p>${venue.description || "Ingen beskrivelse endnu."}</p>

@@ -36,7 +36,7 @@ async function loadThemes() {
      * details/summary is the fold-out button same as on venues
      */
     document.getElementById("app").innerHTML = `
-        <h1>Temaer</h1>
+        <h1 class="title-rim">Temaer</h1>
 
         <details class="admin-panel admin-only">
         <summary>+ Opret tema</summary>
@@ -89,7 +89,7 @@ async function loadThemeDetail(id) {
                 <button onclick="location.hash='#themes'">Tilbage til temaer</button>
                 <button type="button" class="admin-only" onclick="loadEditTheme(${theme.id})">Rediger</button>
                 <button type="button" class="admin-only" onclick="deactivateTheme(${theme.id})">Slet</button>
-                <h1>${theme.title}</h1>
+                <h1 class="title-rim">${theme.title}</h1>
                 <section><p>${theme.description}</p></section>
                 ${renderPlaylist(theme.playlistUrl)}
                 ${renderGallery(images, { eventTypeId: id})}

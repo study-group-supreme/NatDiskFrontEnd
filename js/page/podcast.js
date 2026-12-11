@@ -1,6 +1,6 @@
 function renderPodcast() {
     document.getElementById("app").innerHTML = `
-    <h1>Følg med i mine podcasts</h1>
+    <h1 class="title-rim">Følg med i mine podcasts</h1>
     <button class="podcastButton" onclick="location.href='https://nicnatdisk.podbean.com/'">Se mere på vores Podbean side</button>
     <div class="podcast-list">
         <div class="podcast-item">
