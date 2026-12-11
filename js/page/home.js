@@ -44,7 +44,7 @@ function renderHome(blocks) {
         allow="autoplay; encrypted-media">
     </iframe>
 
-    <h2 class="homepageHead" id="newsletter-title">
+    <h2 class="homepageHead title-rim" id="newsletter-title">
         Tilmeld dig vores medlemsdatabase, og få invitationerne i tide!
     </h2>
 
