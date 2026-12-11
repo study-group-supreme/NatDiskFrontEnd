@@ -16,43 +16,59 @@ function renderPlaylist(playlistUrl) {
 /**
  * Same pattern as loadVenueRow and loadVenues in venue.js
  */
-function renderThemeCard(theme) {
+function renderThemeRow(theme) {
     return `
-    <section class="theme-card">
-        <h2 class="venue-link" onclick="location.hash = '#theme/${theme.id}'">${theme.title}</h2>
-        <p>${theme.description}</p>
-        <button type="button" class="admin-only" onclick="loadEditTheme(${theme.id})">Rediger</button>
-        <button type="button" class="admin-only" onclick="deactivateTheme(${theme.id})">Slet</button>
-    </section>
+        <tr>
+            <td class="overview-link" onclick="location.hash = '#theme/${theme.id}'">${theme.title}</td>
+            <td>${theme.description}</td>
+            <td class="admin-only">
+                <button type="button" onclick="loadEditTheme(${theme.id})">Rediger</button>
+                <button type="button" onclick="deactivateTheme(${theme.id})">Slet</button>
+            </td>
+        </tr>
     `;
 }
 
 async function loadThemes() {
     const themes = await apiGet(`${baseApiUrl}/eventtype`);
-    const cards = themes.map(theme => renderThemeCard(theme)).join("");
-
+    const rows = themes.map(theme => renderThemeRow(theme)).join("");
     /**
      * admin-only hides create form unless logged in, as per css rule
      * details/summary is the fold-out button same as on venues
      */
     document.getElementById("app").innerHTML = `
-        <h1>Temaer</h1>
+        <div class="overview">
+            <h1>Temaer</h1>
 
-        <details class="admin-panel admin-only">
-        <summary>+ Opret tema</summary>
-        <form id="theme-form">
-            <label for="theme-title">Titel</label>
-            <input type="text" id="theme-title" required>
-            <label for="theme-description">Beskrivelse</label>
-            <textarea id="theme-description" rows="6" required></textarea>
-            <label for="theme-playlist">Spotify playliste (link)</label>
-            <input type="url" id="theme-playlist">
-            <button type="submit">Opret</button>
-        </form>
-        <p id="theme-message"></p>
-        </details>
+            <details class="admin-panel admin-only">
+                <summary>+ Opret tema</summary>
+                <form id="theme-form">
+                    <label for="theme-title">Titel</label>
+                    <input type="text" id="theme-title" required>
+                    <label for="theme-description">Beskrivelse</label>
+                    <textarea id="theme-description" rows="6" required></textarea>
+                    <label for="theme-playlist">Spotify playliste (link)</label>
+                    <input type="url" id="theme-playlist">
+                    <button type="submit">Opret</button>
+                </form>
+                <p id="theme-message"></p>
+            </details>
 
-        <div id="theme-list">${cards}</div>`;
+            <section class="overview-infobox">
+                <p>Vores temaer ...</p>
+            </section>
+
+            <table class="overview-table">
+                <thead>
+                    <tr>
+                        <th style="width: 30%">Tema</th>
+                        <th>Beskrivelse</th>
+                        <th class="admin-only" style="width: 20%"></th>
+                    </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+            </table>
+        </div>`;
 
     document.getElementById("theme-form").addEventListener("submit", createTheme);
 }
