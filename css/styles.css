@@ -154,6 +154,23 @@ body:not(.logged-in) .admin-only {
     margin: 16px 0;
 }
 
+.admin-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 600px;
+}
+
+.admin-form input,
+.admin-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.admin-form button {
+    align-self: flex-start;
+}
+
 .venue-link {
     cursor: pointer;
     color: orange;

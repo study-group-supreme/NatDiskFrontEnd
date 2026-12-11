@@ -16,10 +16,12 @@ function renderFAQ(blocks) {
     document.getElementById("app").innerHTML = `
     <h1>FAQ</h1>
     <details class="admin-only admin-panel">
-        <summary>+ Tilføj spørgsmål</summary>
-        <input type="text" id="new-title" placeholder="Nyt spørgsmål" size="60">
-        <textarea id="new-text" rows="8" cols="80" placeholder="Ny tekst"></textarea>
-        <button type="button" onclick="saveNewFaq()">Gem</button>
+    <summary>+ Tilføj spørgsmål</summary>
+    <div class="admin-form">
+    <input type="text" id="new-title" placeholder="Titel">
+    <textarea id="new-text" rows="8" placeholder="Ny tekst"></textarea>
+    <button type="button" onclick="saveNewFaq()">Gem</button>
+</div>
     </details>
     ${items}
 `;
