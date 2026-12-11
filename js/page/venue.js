@@ -129,15 +129,7 @@ function renderVenueEvents(events) {
     `).join("");
 }
 
-function renderTicketLink(event) {
-    if (event.soldOut) {
-        return `<p class="sold-out">Udsolgt</p>`
-    }
-    if (!event.ticketLink) {
-        return "";
-    }
-    return `<a href="${event.ticketLink}" target="_blank" rel="noopener noreferrer" class="ticket-link">Køb billet</a>`;
-}
+
 
 
 async function createVenue(event) {

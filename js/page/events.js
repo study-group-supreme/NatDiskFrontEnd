@@ -60,8 +60,7 @@ async function displayEvents() {
                 <h3>${event.description}</h3>
                 <p>Starttidspunkt</p>
                 <p>${event.startTime}</p>
-                <p>Link til billetter</p>
-                <p>${event.ticketLink}</p>
+                ${renderTicketLink(event)}
                <p>Venue: ${event.venue ?
             `<span class="venue-link" onclick="location.hash='#venue/${event.venue.id}'">${event.venue.name}</span>`
             : "Ingen venue"}</p>
