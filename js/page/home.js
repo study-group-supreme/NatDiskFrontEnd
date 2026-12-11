@@ -56,7 +56,7 @@ function renderHome(blocks) {
         Tilmeld medlemsdatabase
     </button>
 
-    <p class="textblockHome">${items}</p>
+    <div class="textblockHome">${items}</div>
 
     <section id="newsletter-section">
 
