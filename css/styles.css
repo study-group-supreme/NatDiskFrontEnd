@@ -181,6 +181,11 @@ body:not(.logged-in) .admin-only {
     align-self: flex-start;
 }
 
+.admin-form-buttons {
+    display: flex;
+    gap: 8px;
+}
+
 .venue-link {
     cursor: pointer;
     color: orange;
@@ -232,6 +237,11 @@ body:not(.logged-in) .admin-only {
 .ticket-link:hover {
     background-color: orange;
     color: black;
+}
+
+.sold-out {
+    color: #999;
+    font-style: italic;
 }
 
 [hidden] { display: none !important; }
