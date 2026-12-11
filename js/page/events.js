@@ -19,7 +19,7 @@ function renderEvents() {
    <button type="submit">Opret</button>
    </form>
    </details>
-   <h1>Alle events</h1>
+   <h1 class="title-rim">Alle events</h1>
    <div id="all-events"></div>
 `
     document.getElementById("create-event")
