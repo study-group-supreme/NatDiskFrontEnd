@@ -82,26 +82,63 @@ async function loadVenueDetail(id) {
     const app = document.getElementById("app");
 
     try {
-        const [venue, images] = await Promise.all([
-            apiGet(`${baseApiUrl}/venues/${id}`),
-            getVenueImages(id)
-        ]);
+        const [venue, images, events] = await Promise.all([apiGet(`${baseApiUrl}/venues/${id}`), getVenueImages(id), apiGet(`${baseApiUrl}/event/venue/${id}`)]);
         const a = venue.address;
         app.innerHTML = `
-            <button onclick="location.hash= '#venues'">Tilbage til venues</button>
+    <button onclick="location.hash = '#venues'">Tilbage til venues</button>
+
+    <div class="venue-detail">
+        <section class="venue-info">
             <h1>${venue.name}</h1>
             <p>${sizeLabel(venue.capacity)} venue, plads til ${venue.capacity}</p>
             <p>${a.streetName} ${a.streetNumber}, ${a.city.zip} ${a.city.name}</p>
-            <section><p>${venue.description || "Ingen beskrivelse endnu."}</p></section>
+            <p>${venue.description || "Ingen beskrivelse endnu."}</p>
             ${venue.venueUrl ? `<a href="${venue.venueUrl}" target="_blank">Besøg hjemmeside</a>` : ""}
-            <button class="admin-only" onclick="startEditVenue(${venue.id})">Rediger venue</button> 
+            <button class="admin-only" onclick="startEditVenue(${venue.id})">Rediger venue</button>
             <button class="admin-only" onclick="archiveVenue(${venue.id})">Arkiver venue</button>
-            ${renderGallery(images, { venueId: id})}
-        `;
+        </section>
+
+        <div class="venue-gallery">
+            ${renderGallery(images, {venueId: id})}
+        </div>
+
+        <aside class="venue-events">
+            <h2>Kommende events</h2>
+            ${renderVenueEvents(events)}
+        </aside>
+    </div>
+`;
     } catch (error) {
         app.innerHTML = `<p>Kunne ikke finde venue.</p><button onclick="location.hash= '#venues'">Tilbage til venues</button>`;
     }
 }
+
+function renderVenueEvents(events) {
+    if (events.length === 0) {
+        return `<p>Ingen kommende events.</p>`
+    }
+
+    return events.map(event => `
+        <div class="venue-event">
+            <h3>${event.title}</h3>
+            <p>${new Date(event.startTime).toLocaleString("da-DK", {
+        dateStyle: "long", timeStyle: "short"
+    })}</p>
+            ${renderTicketLink(event)}
+        </div>
+    `).join("");
+}
+
+function renderTicketLink(event) {
+    if (event.soldOut) {
+        return `<p class="sold-out">Udsolgt</p>`
+    }
+    if (!event.ticketLink) {
+        return "";
+    }
+    return `<a href="${event.ticketLink}" target="_blank" rel="noopener noreferrer" class="ticket-link">Køb billet</a>`;
+}
+
 
 async function createVenue(event) {
     event.preventDefault();
@@ -208,8 +245,7 @@ async function archiveVenue(id) {
 async function loadArchivedVenues() {
     const archived = await apiGet(`${baseApiUrl}/venues?active=false`);
 
-    document.getElementById("archived-venues").innerHTML = archived.length === 0 ? `<p>Ingen arkiverede venues.</p>`
-        : archived.map(venue => `
+    document.getElementById("archived-venues").innerHTML = archived.length === 0 ? `<p>Ingen arkiverede venues.</p>` : archived.map(venue => `
             <p>
                 ${venue.name}
                 <button onclick="restoreVenue(${venue.id})">Genaktiver</button>
