@@ -325,8 +325,6 @@ body:not(.logged-in) .admin-only {
     margin-top: 200px ;
     text-align: center;
     display: block;
-    -webkit-text-stroke: 8px black;
-    paint-order: stroke fill;
 }
 
 /* ===== About page ===== */
@@ -433,4 +431,14 @@ body:not(.logged-in) .admin-only {
             "gallery"
             "events";
     }
+}
+
+/**
+TODO: cleanup the homepageHead rule
+ */
+/* Orange heading with black rim (homepage, FAQ, Om os, ...) */
+.title-rim {
+    color: orange;
+    -webkit-text-stroke: 8px black;   /* the black rim */
+    paint-order: stroke fill;         /* draw the rim first, then orange on top */
 }
