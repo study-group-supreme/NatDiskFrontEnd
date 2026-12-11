@@ -23,9 +23,6 @@
     src: url('../fonts/josefin-sans-v34-latin-700.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
 }
 
-body{
-    background-color: black;
-}
 h1{
     color: white;
 }
@@ -45,12 +42,29 @@ section p {
 }
 
 body {
-    color: white;
-}
-body {
     background-color: #12161a;
     color: #e6e6e6;
     font-family: "Josefin Sans", Arial, sans-serif;
+}
+
+button, input, textarea, select {
+    font-family: inherit;
+}
+
+button {
+    font-size: 1rem;
+    padding: 8px 16px;
+    background-color: #353535;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+button:hover {
+    background-color: orange;
+    color: black;
 }
 
 .newsletter h2{
@@ -111,9 +125,7 @@ form button {
 form button:hover {
     background: #4a4a4a;
 }
-#newsletter-title{
-    color: orange;
-}
+
 
 footer {
     text-align: center;
@@ -138,10 +150,6 @@ footer a:hover {
     text-decoration: underline;
 }
 
-button:hover{
-    background: white;
-}
-
 body:not(.logged-in) .admin-only {
     display: none;
 }
@@ -152,6 +160,28 @@ body:not(.logged-in) .admin-only {
     color: orange;
     font-weight: 600;
     margin: 16px 0;
+}
+
+.admin-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 600px;
+}
+
+.admin-form input,
+.admin-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.admin-form button {
+    align-self: flex-start;
+}
+
+.admin-form-buttons {
+    display: flex;
+    gap: 8px;
 }
 
 .venue-link {
@@ -186,6 +216,30 @@ body:not(.logged-in) .admin-only {
 .theme-link {
     cursor: pointer;
     color: orange;
+}
+
+.ticket-link {
+    display: inline-block;
+    background-color: black;
+    color: white;
+    border: 2px solid orange;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.ticket-link:hover {
+    background-color: orange;
+    color: black;
+}
+
+.sold-out {
+    color: #999;
+    font-style: italic;
 }
 
 [hidden] { display: none !important; }
@@ -306,8 +360,6 @@ body:not(.logged-in) .admin-only {
     margin-top: 200px ;
     text-align: center;
     display: block;
-    -webkit-text-stroke: 8px black;
-    paint-order: stroke fill;
 }
 
 /* ===== About page ===== */
@@ -414,4 +466,14 @@ body:not(.logged-in) .admin-only {
             "gallery"
             "events";
     }
+}
+
+/**
+TODO: cleanup the homepageHead rule
+ */
+/* Orange heading with black rim (homepage, FAQ, Om os, ...) */
+.title-rim {
+    color: orange;
+    -webkit-text-stroke: 8px black;   /* the black rim */
+    paint-order: stroke fill;         /* draw the rim first, then orange on top */
 }

@@ -1,7 +1,7 @@
 function renderEvents() {
     document.getElementById("app").innerHTML = `
     <div class="overview">
-        <h1>Billetter og events</h1>
+        <h1 class="title-rim">Billetter og events</h1>
 
         <details class="admin-panel admin-only">
             <summary>Opret et event</summary>

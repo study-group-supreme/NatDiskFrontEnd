@@ -11,7 +11,7 @@ function renderAbout(blocks, images) {
     `).join("");
 
     document.getElementById("app").innerHTML = `
-    <h1>Om os</h1>
+    <h1 class="title-rim">Om os</h1>
     <div class="about-layout">
         <div class="about-text">
             ${items}
@@ -44,17 +44,21 @@ async function loadAboutEdit() {
 
 function renderAboutEdit(blocks) {
     const items = blocks.map(block => `
-        <section>
+        <section class="admin-form">
             <label for="about-title-${block.id}">Overskrift</label>
             <input type="text" id="about-title-${block.id}" value="${block.title}">
             <label for="about-text-${block.id}">Tekst</label>
-            <textarea id="about-text-${block.id}" rows="20" cols="80">${block.text}</textarea>
-            <button onclick="saveAboutBlock(${block.id})">Gem</button>
-        </section>    
+            <textarea id="about-text-${block.id}" rows="20">${block.text}</textarea>
+            <div class="admin-form-buttons">
+                <button type="button" onclick="saveAboutBlock(${block.id})">Gem</button>
+                <button type="button" onclick="loadAbout()">Annuller</button>
+            </div>
+        </section>
     `).join("");
 
     document.getElementById("app").innerHTML = `
-    ${items}
+        <h1>Rediger Om os</h1>
+        ${items}
     `;
 }
 

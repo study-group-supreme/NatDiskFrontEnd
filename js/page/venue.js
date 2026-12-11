@@ -3,7 +3,6 @@
  * @param capacity
  * @returns {string}
  */
-
 function sizeLabel(capacity) {
     if (capacity >= 1000) return "Stor";
     if (capacity >= 400) return "Mellem";
@@ -22,6 +21,9 @@ function renderVenueRow(venue) {
             <td class="overview-link" onclick="location.hash = '#venue/${venue.id}'">${venue.name}</td>
             <td>${sizeLabel(venue.capacity)}</td>
             <td>${a.streetName} ${a.streetNumber}, ${a.city.zip} ${a.city.name}</td>
+            <td class="admin-only">
+                <button type="button" onclick="startEditVenue(${venue.id})">Rediger</button>
+            </td>
         </tr>`;
 }
 
@@ -31,7 +33,7 @@ async function loadVenues() {
 
     document.getElementById("app").innerHTML = `
         <div class="overview">
-        <h1>Venues</h1>
+        <h1 class="title-rim">Venues</h1>
         
         <details class="admin-panel admin-only">
             <summary>+ Opret venue</summary>
@@ -72,6 +74,7 @@ async function loadVenues() {
                 <th>Venue</th>
                 <th>Størrelse</th>
                 <th>Adresse</th>
+                <th class="admin-only"></th>
             </tr>
             ${rows}
         </table>
@@ -94,7 +97,7 @@ async function loadVenueDetail(id) {
 
     <div class="venue-detail">
         <section class="venue-info">
-            <h1>${venue.name}</h1>
+            <h1 class="title-rim">${venue.name}</h1>
             <p>${sizeLabel(venue.capacity)} venue, plads til ${venue.capacity}</p>
             <p>${a.streetName} ${a.streetNumber}, ${a.city.zip} ${a.city.name}</p>
             <p>${venue.description || "Ingen beskrivelse endnu."}</p>
@@ -196,8 +199,7 @@ async function startEditVenue(id) {
             <textarea id="edit-venue-description" rows="6"></textarea>
             
             <button type="submit">Gem</button>
-            <button type="button" onclick="loadVenueDetail(${venue.id})">Annuller</button>
-        </form>
+            <button type="button" onclick="goTo('#venue/${venue.id}')">Annuller</button>        </form>
         <p id="edit-venue-message"></p>`;
 
     document.getElementById("edit-venue-name").value = venue.name;
@@ -229,7 +231,7 @@ async function saveVenueEdit(event) {
     try {
         await apiPut(`${baseApiUrl}/venues/${id}`, venue);
         loadNavMenus();
-        loadVenueDetail(id);
+        goTo(`#venue/` + id);
     } catch (error) {
         document.getElementById("edit-venue-message").textContent = "Kunne ikke gemme: " + error.message;
     }
