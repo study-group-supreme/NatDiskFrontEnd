@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="da">
+<link rel="stylesheet" href="css/faQ.css">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/gallery.css">
+<link rel="stylesheet" href="css/overview.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<head>
+    <meta charset="UTF-8">
+    <title>Natdisk</title>
+</head>
+<body>
+<nav>
+    <a href="#home" class="nav-logo">
+        <img src="img/logo.png" alt="logo">
+    </a>
+    <a href="#events">Events</a>
+    <div class="nav-dropdown">
+        <a href="#venues" class="nav-dropdown-label">Venues ▾</a>
+        <div class="dropdown-menu" id="venue-menu"></div>
+    </div>
+    <div class="nav-dropdown">
+        <a href="#themes" class="nav-dropdown-label">Temaer ▾</a>
+        <div class="dropdown-menu" id="theme-menu"></div>
+    </div>
+    <a href="#podcast">Podcast</a>
+
+
+    <div class="nav-right">
+
+        <a href="#newsletter" class="nav-newsletter">Tilmeld nyhedsbrev</a>
+        <a href="#about">Historien om Natdisk</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://www.facebook.com/groups/262261257151847/?locale=da_DK" aria-label="Facebook gruppe">
+            <i class="fa-brands fa-facebook"></i>
+        </a>
+        <a href="https://www.instagram.com/natdiskcph/" aria-label="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+        </a>
+        <button class="admin-only nav-button" onclick="logout()">Log Ud</button>
+    </div>
+</nav>
+
+<div id="app"></div>
+<footer>
+    <address>
+        © Natdisk ApS - 2026<br>
+        <a href="mailto:ns@jazzmaster.dk">ns@jazzmaster.dk</a><br>
+        <a href="tel:+4512345678">+45 12 34 56 78</a>
+    </address>
+</footer>
+
+<script src="js/core/api.js"></script>
+<script src="js/core/auth.js"></script>
+<script src="js/core/pageIds.js"></script>
+<script src="js/core/content.js"></script>
+
+<script src="js/page/home.js"></script>
+<script src="js/page/faQ.js"></script>
+<script src="js/page/events.js"></script>
+<script src="js/page/aboutUs.js"></script>
+<script src="js/page/venue.js"></script>
+<script src="js/page/theme.js"></script>
+<script src="js/page/podcast.js"></script>
+<script src="js/page/adminLogin.js"></script>
+<script src="js/core/navMenus.js"></script>
+<script src="js/core/router.js"></script>
+</body>
+</html>

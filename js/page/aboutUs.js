@@ -1,0 +1,77 @@
+// Placeholder until the customer picks a video: same clip as the home page background
+const ABOUT_VIDEO_ID = "TrwTId8UZNk";
+
+function renderAbout(blocks, images) {
+    const items = blocks.map(block => `
+        <section>
+            <h2>${block.title}</h2>
+            <p>${block.text}</p>
+            <button class="admin-only" type="button" onclick="loadAboutEdit()">Rediger</button>
+        </section>
+    `).join("");
+
+    document.getElementById("app").innerHTML = `
+    <h1 class="title-rim">Om os</h1>
+    <div class="about-layout">
+        <div class="about-text">
+            ${items}
+        </div>
+        <div class="about-media">
+            ${renderGallery(images, { pageId: PAGE_IDS.about })}
+            <div class="about-video">
+                <iframe src="https://www.youtube.com/embed/${ABOUT_VIDEO_ID}"
+                        title="Natdisk video"
+                        allow="encrypted-media; picture-in-picture"
+                        allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+    `;
+}
+
+async function loadAbout() {
+    const [blocks, images] = await Promise.all([
+        apiGet(baseApiUrl + `/textblock?pageId=${PAGE_IDS.about}`),
+        getPageImages(PAGE_IDS.about)
+    ]);
+    renderAbout(blocks, images);
+}
+
+async function loadAboutEdit() {
+    const blocks = await apiGet(baseApiUrl + `/textblock?pageId=${PAGE_IDS.about}`);
+    renderAboutEdit(blocks);
+}
+
+function renderAboutEdit(blocks) {
+    const items = blocks.map(block => `
+        <section class="admin-form">
+            <label for="about-title-${block.id}">Overskrift</label>
+            <input type="text" id="about-title-${block.id}" value="${block.title}">
+            <label for="about-text-${block.id}">Tekst</label>
+            <textarea id="about-text-${block.id}" rows="20">${block.text}</textarea>
+            <div class="admin-form-buttons">
+                <button type="button" onclick="saveAboutBlock(${block.id})">Gem</button>
+                <button type="button" onclick="loadAbout()">Annuller</button>
+            </div>
+        </section>
+    `).join("");
+
+    document.getElementById("app").innerHTML = `
+        <h1>Rediger Om os</h1>
+        ${items}
+    `;
+}
+
+async function saveAboutBlock(id) {
+    const title = document.getElementById(`about-title-${id}`).value;
+    const text = document.getElementById(`about-text-${id}`).value;
+
+    try {
+        await apiPut(`${baseApiUrl}/textblock/${id}`, { title, text});
+        alert("Gemt!");
+        loadAbout();
+    } catch (error) {
+        alert("Kunne ikke gemme: " + error.message)
+    }
+}
+

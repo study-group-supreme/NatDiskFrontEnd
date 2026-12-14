@@ -1,0 +1,35 @@
+.overview-infobox {
+    border: 1px solid #555;
+    padding: 20px 30px;
+    margin: 20px 0 40px;
+}
+
+.overview-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.overview-table th,
+.overview-table td {
+    border: 1px solid #555;
+    padding: 16px 20px;
+    text-align: left;
+}
+
+.overview-link {
+    color: orange;
+    cursor: pointer;
+}
+
+.overview-link:hover {
+    text-decoration: underline;
+}
+.overview {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.overview-table p {
+    margin: 0;
+}
