@@ -432,7 +432,6 @@ body:not(.logged-in) .admin-only {
 .nav-dropdown {
     position: relative;      /* the menu is positioned relative to this */
     display: inline-block;
-    margin-right: 16px;
 }
 
 .nav-dropdown-label {
