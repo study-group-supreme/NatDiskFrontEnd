@@ -219,7 +219,7 @@ body:not(.logged-in) .admin-only {
     color: orange;
 }
 
-.ticket-link {
+.ticket-link, .nav-newsletter {
     display: inline-block;
     background-color: black;
     color: white;
@@ -432,7 +432,6 @@ body:not(.logged-in) .admin-only {
 .nav-dropdown {
     position: relative;      /* the menu is positioned relative to this */
     display: inline-block;
-    margin-right: 16px;
 }
 
 .nav-dropdown-label {
